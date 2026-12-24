@@ -115,28 +115,30 @@ export default function ResumeSection() {
               </div>
             </div>
 
-            <div className="mt-5">
-              <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
-                Experience
-              </h4>
-              <div className="mt-2.5 space-y-3">
-                {experience.map((exp) => (
-                  <div key={exp.company} className="text-xs">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="font-semibold text-zinc-900">
-                        {exp.role} — <span className="font-normal text-zinc-700">{exp.company}</span>
-                      </p>
-                      <span className="font-mono text-zinc-500">{exp.duration}</span>
+            {experience.length > 0 && (
+              <div className="mt-5">
+                <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
+                  Experience
+                </h4>
+                <div className="mt-2.5 space-y-3">
+                  {experience.map((exp) => (
+                    <div key={exp.company} className="text-xs">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-zinc-900">
+                          {exp.role} — <span className="font-normal text-zinc-700">{exp.company}</span>
+                        </p>
+                        <span className="font-mono text-zinc-500">{exp.duration}</span>
+                      </div>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-zinc-700">
+                        {exp.responsibilities.slice(0, 2).map((r, i) => (
+                          <li key={i}>{r}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="mt-1 list-disc space-y-0.5 pl-4 text-zinc-700">
-                      {exp.responsibilities.slice(0, 2).map((r, i) => (
-                        <li key={i}>{r}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="mt-5">
               <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">

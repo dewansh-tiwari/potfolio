@@ -323,38 +323,7 @@ export const portfolioData = {
     },
   ],
 
-  experience: [
-    {
-      role: 'Software Engineering Intern',
-      company: 'Acme Cloud Systems',
-      monogram: 'AC',
-      location: 'Bengaluru · Hybrid',
-      duration: 'May 2026 – Jul 2026',
-      type: 'Internship',
-      responsibilities: [
-        'Built and shipped reusable React + TypeScript table and filter components used across three internal operations dashboards.',
-        'Refactored two slow PostgreSQL reporting endpoints by adding composite indexes and pagination, lowering average query time from 640ms to 180ms.',
-        'Wrote integration tests with Vitest and Postman collections integrated into GitHub Actions CI checks.',
-      ],
-      technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'GitHub Actions'],
-      outcome: 'Reduced reporting latency by ~72% and eliminated regressions during weekly releases.',
-    },
-    {
-      role: 'Undergraduate Web Developer',
-      company: 'Campus Innovation Lab',
-      monogram: 'CI',
-      location: 'Surathkal · On-site',
-      duration: 'Aug 2025 – Apr 2026',
-      type: 'Part-Time',
-      responsibilities: [
-        'Maintained the department event portal serving 800+ student registrations per semester.',
-        'Implemented automated email confirmation flows and CSV exports for event coordinators.',
-        'Collaborated with design volunteers to improve mobile responsiveness and accessibility contrast.',
-      ],
-      technologies: ['React', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Docker'],
-      outcome: 'Cut manual registration reconciliation effort by over 6 hours per event.',
-    },
-  ],
+  experience: [],
 
   codingJourney: {
     note: 'Sample figures shown below — replace with your verified profile statistics in src/data/portfolio.js.',

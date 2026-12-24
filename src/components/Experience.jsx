@@ -38,7 +38,7 @@ const PARTICLES = [
 function ComingSoonIllustration({ prefersReduced }) {
   return (
     <div
-      className="relative mx-auto flex h-[300px] w-full max-w-[420px] items-center justify-center select-none sm:h-[340px]"
+      className="relative mx-auto flex h-[280px] w-full max-w-[460px] items-center justify-center select-none sm:h-[340px]"
       role="img"
       aria-label="3D vintage flip calendar displaying Coming Soon beside a golden hourglass"
     >
@@ -47,60 +47,17 @@ function ComingSoonIllustration({ prefersReduced }) {
         className="pointer-events-none absolute inset-0 rounded-full opacity-90"
         style={{
           background:
-            'radial-gradient(circle at 52% 48%, rgba(212, 165, 116, 0.22) 0%, rgba(232, 198, 160, 0.08) 38%, rgba(28, 27, 25, 0) 72%)',
+            'radial-gradient(circle at 55% 50%, rgba(212, 165, 116, 0.2) 0%, rgba(232, 198, 160, 0.06) 40%, rgba(28, 27, 25, 0) 72%)',
         }}
         aria-hidden="true"
       />
-
-      {/* Constellation decorative lines & star nodes */}
-      <svg
-        viewBox="0 0 420 340"
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        fill="none"
-        aria-hidden="true"
-      >
-        <g stroke="url(#constellationGrad)" strokeWidth="0.9" strokeOpacity="0.45">
-          <path d="M46 72 L104 44 L168 64" />
-          <path d="M266 48 L338 72 L374 134" />
-          <path d="M40 246 L94 276 L154 258" />
-          <path d="M306 274 L362 246 L382 192" />
-          <path d="M104 44 L86 112" strokeDasharray="3 4" />
-          <path d="M338 72 L308 124" strokeDasharray="3 4" />
-        </g>
-
-        {/* Constellation nodes */}
-        {[
-          { cx: 46, cy: 72, r: 2.2 },
-          { cx: 104, cy: 44, r: 2.8 },
-          { cx: 168, cy: 64, r: 1.8 },
-          { cx: 266, cy: 48, r: 2 },
-          { cx: 338, cy: 72, r: 2.8 },
-          { cx: 374, cy: 134, r: 2 },
-          { cx: 40, cy: 246, r: 2 },
-          { cx: 94, cy: 276, r: 2.5 },
-          { cx: 362, cy: 246, r: 2.2 },
-        ].map((node, i) => (
-          <g key={i}>
-            <circle cx={node.cx} cy={node.cy} r={node.r * 2.4} fill="#D4A574" fillOpacity="0.14" />
-            <circle cx={node.cx} cy={node.cy} r={node.r} fill="#E8C6A0" fillOpacity="0.85" />
-          </g>
-        ))}
-
-        <defs>
-          <linearGradient id="constellationGrad" x1="0" y1="0" x2="420" y2="340" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#D4A574" stopOpacity="0.15" />
-            <stop offset="50%" stopColor="#E8C6A0" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#D4A574" stopOpacity="0.15" />
-          </linearGradient>
-        </defs>
-      </svg>
 
       {/* Subtle floating golden particles */}
       {PARTICLES.map((p) => (
         <motion.span
           key={p.id}
           aria-hidden="true"
-          className="pointer-events-none absolute rounded-full bg-[#E8C6A0]"
+          className="pointer-events-none absolute z-20 rounded-full bg-[#E8C6A0]"
           style={{
             left: p.x,
             top: p.y,
@@ -130,218 +87,29 @@ function ComingSoonIllustration({ prefersReduced }) {
         />
       ))}
 
-      {/* Composition container: Vintage Flip Calendar + Golden Hourglass */}
-      <div className="relative flex items-end justify-center gap-3 sm:gap-5">
-        {/* Vintage Flip Calendar */}
-        <motion.div
-          animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
-          transition={
-            prefersReduced
-              ? undefined
-              : { duration: 6, repeat: Infinity, ease: 'easeInOut' }
-          }
-          className="relative z-10"
-        >
-          {/* Soft contact shadow */}
-          <div
-            className="pointer-events-none absolute -bottom-5 left-1/2 h-5 w-[88%] -translate-x-1/2 rounded-full bg-black/75 blur-md"
-            aria-hidden="true"
-          />
-
-          {/* Metallic bronze calendar rings */}
-          <div
-            className="relative z-20 mx-auto -mb-3.5 flex w-[138px] justify-between px-4 sm:w-[156px]"
-            aria-hidden="true"
-          >
-            {[0, 1, 2].map((ring) => (
-              <div
-                key={ring}
-                className="relative h-7 w-3.5 rounded-full border border-[#E8C6A0]/60 shadow-[0_3px_8px_rgba(0,0,0,0.75)]"
-                style={{
-                  background:
-                    'linear-gradient(135deg, #F3D9B5 0%, #D4A574 42%, #6E4A28 85%, #3B2714 100%)',
-                }}
-              >
-                <div className="absolute inset-x-[3px] top-[3px] bottom-[5px] rounded-full bg-[#1C1B19]/90" />
-              </div>
-            ))}
-          </div>
-
-          {/* Calendar body with stacked card depth */}
-          <div className="relative w-[176px] sm:w-[198px]">
-            {/* Back stacked pages for 3D depth */}
-            <div
-              className="absolute inset-x-1.5 -bottom-2 h-full rounded-2xl border border-[#D4A574]/20 bg-[#141311] shadow-lg"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-x-0.5 -bottom-1 h-full rounded-2xl border border-[#D4A574]/25 bg-[#191714]"
-              aria-hidden="true"
-            />
-
-            {/* Main flip calendar face */}
-            <div
-              className="relative overflow-hidden rounded-2xl border border-[#D4A574]/40 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(232,198,160,0.28)]"
-              style={{
-                background:
-                  'linear-gradient(165deg, #2B2620 0%, #1C1B19 52%, #131210 100%)',
-              }}
-            >
-              {/* Top metallic bronze header bar */}
-              <div
-                className="flex h-7 items-center justify-center border-b border-[#D4A574]/25 px-3"
-                style={{
-                  background:
-                    'linear-gradient(90deg, rgba(130,89,48,0.35) 0%, rgba(212,165,116,0.28) 50%, rgba(130,89,48,0.35) 100%)',
-                }}
-              >
-                <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.26em] text-[#E8C6A0]/85">
-                  Status
-                </span>
-              </div>
-
-              {/* Split-flap display */}
-              <div className="relative px-4 py-6 text-center sm:px-5 sm:py-7">
-                {/* Side hinge notches */}
-                <span
-                  className="absolute left-0 top-1/2 h-3.5 w-1.5 -translate-y-1/2 rounded-r bg-[#0B0A09] ring-1 ring-[#D4A574]/25"
-                  aria-hidden="true"
-                />
-                <span
-                  className="absolute right-0 top-1/2 h-3.5 w-1.5 -translate-y-1/2 rounded-l bg-[#0B0A09] ring-1 ring-[#D4A574]/25"
-                  aria-hidden="true"
-                />
-
-                {/* Top flap: COMING */}
-                <p className="font-serif text-xl font-semibold tracking-[0.18em] text-[#F5F0E8] drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] sm:text-2xl">
-                  COMING
-                </p>
-
-                {/* Split-flap crease */}
-                <div
-                  className="my-2.5 h-[1.5px] w-full bg-gradient-to-r from-transparent via-black/90 to-transparent shadow-[0_1px_0_rgba(232,198,160,0.16)]"
-                  aria-hidden="true"
-                />
-
-                {/* Bottom flap: SOON */}
-                <p className="bg-gradient-to-r from-[#F5E0C3] via-[#D4A574] to-[#E8C6A0] bg-clip-text font-serif text-xl font-semibold tracking-[0.24em] text-transparent sm:text-2xl">
-                  SOON
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Realistic Golden Hourglass */}
-        <div className="relative z-20 -ml-2 mb-1 sm:ml-0">
-          {/* Hourglass contact shadow */}
-          <div
-            className="pointer-events-none absolute -bottom-4 left-1/2 h-4 w-20 -translate-x-1/2 rounded-full bg-black/75 blur-md"
-            aria-hidden="true"
-          />
-
-          <svg
-            viewBox="0 0 110 175"
-            className="h-[145px] w-[92px] drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)] sm:h-[168px] sm:w-[106px]"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="goldMetal" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#6E4A28" />
-                <stop offset="28%" stopColor="#E8C6A0" />
-                <stop offset="55%" stopColor="#D4A574" />
-                <stop offset="82%" stopColor="#8C5E34" />
-                <stop offset="100%" stopColor="#4A3018" />
-              </linearGradient>
-
-              <linearGradient id="pillarGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#7C532C" />
-                <stop offset="45%" stopColor="#F3D9B5" />
-                <stop offset="100%" stopColor="#5C3C1E" />
-              </linearGradient>
-
-              <linearGradient id="glassTint" x1="25" y1="22" x2="85" y2="152" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#E8C6A0" stopOpacity="0.22" />
-                <stop offset="50%" stopColor="#D4A574" stopOpacity="0.06" />
-                <stop offset="100%" stopColor="#E8C6A0" stopOpacity="0.18" />
-              </linearGradient>
-
-              <linearGradient id="sandGrad" x1="55" y1="45" x2="55" y2="152" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F5DFC0" />
-                <stop offset="50%" stopColor="#D4A574" />
-                <stop offset="100%" stopColor="#9A6B3B" />
-              </linearGradient>
-            </defs>
-
-            {/* Back pillars */}
-            <rect x="20" y="20" width="3.5" height="135" rx="1.75" fill="url(#pillarGrad)" opacity="0.65" />
-            <rect x="86.5" y="20" width="3.5" height="135" rx="1.75" fill="url(#pillarGrad)" opacity="0.65" />
-
-            {/* Glass bulbs */}
-            <path
-              d="M28 24 C28 54, 48 76, 52 87 C48 98, 28 120, 28 151 L82 151 C82 120, 62 98, 58 87 C62 76, 82 54, 82 24 Z"
-              fill="url(#glassTint)"
-              stroke="#E8C6A0"
-              strokeOpacity="0.35"
-              strokeWidth="1.2"
-            />
-
-            {/* Upper sand chamber */}
-            <path
-              d="M36 52 C42 66, 50 77, 54 84 L56 84 C60 77, 68 66, 74 52 C65 55, 45 55, 36 52 Z"
-              fill="url(#sandGrad)"
-              opacity="0.92"
-            />
-
-            {/* Falling sand stream */}
-            <line
-              x1="55"
-              y1="85"
-              x2="55"
-              y2="136"
-              stroke="#F3D9B5"
-              strokeWidth="1.4"
-              strokeDasharray="2 2"
-              opacity="0.85"
-            />
-
-            {/* Lower sand mound */}
-            <path
-              d="M31 150 C34 137, 45 128, 55 128 C65 128, 76 137, 79 150 Z"
-              fill="url(#sandGrad)"
-            />
-
-            {/* Glass specular reflection */}
-            <path
-              d="M34 32 C34 52, 46 70, 51 82"
-              stroke="#FFFFFF"
-              strokeOpacity="0.32"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M34 143 C34 126, 44 108, 50 96"
-              stroke="#FFFFFF"
-              strokeOpacity="0.22"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-            />
-
-            {/* Front pillars */}
-            <rect x="13" y="20" width="4.5" height="135" rx="2.25" fill="url(#pillarGrad)" />
-            <rect x="92.5" y="20" width="4.5" height="135" rx="2.25" fill="url(#pillarGrad)" />
-
-            {/* Top bronze/gold cap */}
-            <rect x="10" y="10" width="90" height="7" rx="3.5" fill="url(#goldMetal)" />
-            <rect x="15" y="17" width="80" height="5" rx="2" fill="url(#goldMetal)" opacity="0.9" />
-
-            {/* Bottom bronze/gold base */}
-            <rect x="15" y="153" width="80" height="5" rx="2" fill="url(#goldMetal)" opacity="0.9" />
-            <rect x="10" y="158" width="90" height="8" rx="4" fill="url(#goldMetal)" />
-          </svg>
-        </div>
-      </div>
+      {/* Seamless 3D Coming Soon Illustration Image */}
+      <motion.div
+        animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
+        transition={
+          prefersReduced
+            ? undefined
+            : { duration: 6, repeat: Infinity, ease: 'easeInOut' }
+        }
+        className="relative z-10 h-full w-full overflow-hidden"
+        style={{
+          maskImage:
+            'radial-gradient(ellipse 78% 76% at 54% 50%, black 52%, transparent 96%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 78% 76% at 54% 50%, black 52%, transparent 96%)',
+        }}
+      >
+        <img
+          src="/images/coming-soon.jpg"
+          alt="Vintage flip calendar displaying Coming Soon beside a golden hourglass"
+          className="h-full w-full object-cover object-[76%_50%]"
+          loading="lazy"
+        />
+      </motion.div>
     </div>
   );
 }
