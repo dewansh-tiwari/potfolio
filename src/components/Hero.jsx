@@ -16,11 +16,18 @@ export default function Hero() {
   const prefersReduced = useReducedMotion();
   const primaryExperience = experience?.[0];
 
+  const hasRealEmail =
+    Boolean(personal.email) && !personal.email.includes('example.com');
+
   const socials = [
     { label: 'GitHub', href: personal.social.github, icon: Github },
     { label: 'LinkedIn', href: personal.social.linkedin, icon: Linkedin },
     { label: 'LeetCode', href: personal.social.leetcode, icon: Code2 },
-    { label: 'Email', href: personal.email ? `mailto:${personal.email}` : '', icon: Mail },
+    {
+      label: 'Email',
+      href: hasRealEmail ? `mailto:${personal.email}` : '#contact',
+      icon: Mail,
+    },
   ].filter((item) => Boolean(item.href));
 
   const floatTransition = (delay = 0) =>
@@ -165,8 +172,9 @@ export default function Hero() {
                     </div>
                   )}
 
-                  {/* Bottom identity badge (does not cover face) */}
-                  <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/20 bg-slate-950/75 px-3.5 py-2 backdrop-blur-md dark:border-[#293444] dark:bg-[#0B0E17]/85">
+                  {/* Bottom subtle gradient scrim + identity badge */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0E17]/80 via-[#0B0E17]/30 to-transparent" />
+                  <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2 backdrop-blur-md dark:border-[#293444] dark:bg-[#0B0E17]/85">
                     <p className="font-display text-xs font-semibold text-white">
                       {personal.fullName}
                     </p>

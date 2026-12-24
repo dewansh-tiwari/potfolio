@@ -25,9 +25,8 @@ export default function Achievements() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            index="07"
-            eyebrow="Certifications & Achievements"
-            title="Credentials, hackathons & recognition."
+            eyebrow="Recognition"
+            title="Certifications & hackathons."
           />
         </Reveal>
 

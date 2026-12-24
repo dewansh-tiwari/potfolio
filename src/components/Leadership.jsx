@@ -12,9 +12,8 @@ export default function Leadership() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            index="08"
-            eyebrow="Leadership & Extracurricular"
-            title="Clubs, mentoring & community."
+            eyebrow="Community"
+            title="Leadership & mentoring."
           />
         </Reveal>
 

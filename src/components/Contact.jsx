@@ -21,7 +21,8 @@ export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '' });
-  const [copied, setCopied] = useState(false);
+  const hasRealEmail =
+    Boolean(personal.email) && !personal.email.includes('example.com');
 
   const validate = () => {
     const next = {};
@@ -103,49 +104,62 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            index="10"
             eyebrow="Contact"
-            title="Let’s build something meaningful."
-            description="Open to discussing software engineering internships, campus placement roles, collaborative projects, or technical questions."
+            title="Get in touch."
+            description="Open to software engineering internships, entry-level roles, freelance work, and technical collaborations."
           />
         </Reveal>
 
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
-                Direct Email
-              </p>
-              <div className="mt-2 flex items-center justify-between gap-2">
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="truncate font-display text-base font-semibold text-slate-900 hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
-                >
-                  {personal.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#182230] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-white"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Copy
-                    </>
-                  )}
-                </button>
+            {hasRealEmail ? (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
+                  Direct Email
+                </p>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="truncate font-display text-base font-semibold text-slate-900 hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
+                  >
+                    {personal.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#182230] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-white"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
+                  Usually responds within 24–48 hours for internship, hiring, or project inquiries.
+                </p>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
-                Usually responds within 24–48 hours for internship, hiring, or project inquiries.
-              </p>
-            </div>
+            ) : (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
+                  Availability
+                </p>
+                <p className="mt-2 font-display text-base font-semibold text-slate-900 dark:text-[#F1F5F9]">
+                  {personal.availability}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
+                  Send a message using the form or connect directly on LinkedIn or GitHub. Usually responds within 24–48 hours.
+                </p>
+              </div>
+            )}
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               <a

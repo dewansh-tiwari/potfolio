@@ -29,10 +29,9 @@ export default function Projects() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <SectionHeading
-              index="03"
-              eyebrow="Featured Projects"
-              title="Selected engineering work."
-              description="Click any project to read its full case study—including the problem statement, architecture choices, individual contribution, and lessons learned."
+              eyebrow="Selected Work"
+              title="Projects & case studies."
+              description="Click any project to read its problem statement, architecture choices, individual contribution, and lessons learned."
             />
           </Reveal>
 

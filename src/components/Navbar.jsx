@@ -94,14 +94,14 @@ export default function Navbar({ theme, toggleTheme }) {
           })}
         </ul>
 
-        {/* Right: Download Resume, GitHub, LinkedIn, Theme Toggle */}
+        {/* Right: Resume, GitHub, LinkedIn, Theme Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href="#resume"
-            className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-90 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50 sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5" />
-            Download Resume
+            <Download className="h-3.5 w-3.5 text-[#2DD4BF]" />
+            Resume
           </a>
 
           {personal.social.github && (

@@ -63,9 +63,8 @@ export default function Skills() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <SectionHeading
-              index="02"
-              eyebrow="Technical Skills"
-              title="Interactive stack overview."
+              eyebrow="Tech Stack"
+              title="Skills & core fundamentals."
               description="Filter by domain to scan programming languages, frontend & databases, DSA foundations, developer tools, and current focus areas."
             />
           </Reveal>

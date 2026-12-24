@@ -14,9 +14,8 @@ export default function About() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            index="01"
-            eyebrow="About Me"
-            title="Grounded in fundamentals, focused on practical software."
+            eyebrow="About"
+            title="Background & engineering approach."
           />
         </Reveal>
 

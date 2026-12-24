@@ -44,10 +44,9 @@ export default function ResumeSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <SectionHeading
-              index="09"
               eyebrow="Resume"
-              title="Print-ready summary."
-              description="Preview an ATS-friendly version below. Use Print / Save as PDF to export directly, or place your signed PDF at public/resume.pdf."
+              title="Resume & summary."
+              description="Preview an ATS-friendly version below or export directly to PDF."
             />
           </Reveal>
 
@@ -88,8 +87,10 @@ export default function ResumeSection() {
                 {personal.degree} · {personal.specialization} ({personal.graduationYear})
               </p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-600">
-                <span>{personal.email}</span>
-                <span>{personal.phone}</span>
+                {personal.email && !personal.email.includes('example.com') && (
+                  <span>{personal.email}</span>
+                )}
+                {personal.phone && <span>{personal.phone}</span>}
                 <span>{personal.social.github.replace(/^https?:\/\//, '')}</span>
                 <span>{personal.social.linkedin.replace(/^https?:\/\//, '')}</span>
               </div>

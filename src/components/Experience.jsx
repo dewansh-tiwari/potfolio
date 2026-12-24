@@ -12,9 +12,8 @@ export default function Experience() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            index="04"
             eyebrow="Experience"
-            title="Internships & applied engineering."
+            title="Internships & engineering work."
             description="Roles where I shipped code with teams, measured performance, and learned production habits."
           />
         </Reveal>

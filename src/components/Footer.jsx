@@ -93,7 +93,7 @@ export default function Footer() {
                 <Code2 className="h-4 w-4" />
               </a>
             )}
-            {personal.email && (
+            {personal.email && !personal.email.includes('example.com') && (
               <a
                 href={`mailto:${personal.email}`}
                 aria-label="Email"
