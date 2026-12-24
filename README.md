@@ -1,5 +1,7 @@
 # Personal Portfolio Website (B.Tech Student)
 
+![Portfolio Preview](public/images/portfolio-preview.jpg)
+
 A modern, minimalist, responsive portfolio built with **React + Vite**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, and **EmailJS**.
 
 ## Quick Start
