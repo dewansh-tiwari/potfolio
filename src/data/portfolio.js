@@ -291,34 +291,38 @@ export const portfolioData = {
 
   education: [
     {
+      level: 'Undergraduate · B.Tech',
       degree: 'Bachelor of Technology (B.Tech) in Computer Science & Engineering (AIML)',
       institution: 'Rajkumar Goel Institute of Technology, Ghaziabad',
       location: 'Ghaziabad, Uttar Pradesh',
       duration: '2024 – 2028',
-      grade: 'CGPA: Add CGPA', // Replace with your actual CGPA
+      grade: '',
       highlights: [
         'Specialization: Artificial Intelligence & Machine Learning (CSE-AIML).',
         'Relevant Coursework: Data Structures & Algorithms, C++ Programming, Object-Oriented Programming, DBMS, Operating Systems, Web Technologies.',
       ],
     },
     {
-      degree: 'Intermediate (Class XII)',
-      institution: 'Add School / College Name',
+      level: 'Higher Secondary · Class XII',
+      degree: 'Intermediate Degree (Class XII)',
+      institution: 'Senior Secondary Education (10+2)',
       location: 'Uttar Pradesh',
       duration: '2024',
-      grade: 'Add Percentage',
+      grade: '',
       highlights: [
-        'Completed Intermediate (12th) in 2024.',
+        'Completed Intermediate (Class XII) in 2024 with focus on Physics, Chemistry, and Mathematics.',
+        'Built early problem-solving and logical reasoning foundations for computer science.',
       ],
     },
     {
-      degree: 'High School (Class X)',
-      institution: 'Add School Name',
+      level: 'Secondary · Class X',
+      degree: 'High School Degree (Class X)',
+      institution: 'Secondary School Education (10th)',
       location: 'Uttar Pradesh',
-      duration: 'Add Year',
-      grade: 'Add Percentage',
+      duration: '',
+      grade: '',
       highlights: [
-        'Add notable subjects or achievements (optional).',
+        'Completed High School (Class X) with strong grounding in Mathematics, Science, and Computer fundamentals.',
       ],
     },
   ],

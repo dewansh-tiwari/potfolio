@@ -1,79 +1,138 @@
-import { GraduationCap } from 'lucide-react';
+import { Award, BookOpen, Calendar, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import Reveal from './Reveal';
-import SectionHeading from './SectionHeading';
 
 const isPlaceholder = (value) =>
   !value || /\badd\b/i.test(value.trim());
 
-export default function Education() {
-  const validEducation = portfolioData.education.filter(
-    (edu) => !isPlaceholder(edu.institution)
+const LEVEL_ICONS = [GraduationCap, BookOpen, Award];
+
+export default function Education({ education = portfolioData.education }) {
+  const validEducation = (education || []).filter(
+    (edu) => !isPlaceholder(edu.degree)
   );
 
   return (
     <section
       id="education"
-      className="border-b border-slate-200/80 bg-white py-16 dark:border-[#293444]/80 dark:bg-[#0B0E17] sm:py-20"
+      aria-labelledby="education-heading"
+      className="relative overflow-hidden border-b border-[#293444]/80 bg-[#0B0E17] py-16 text-[#F1F5F9] sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Background Picture */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src="/images/education-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover object-center opacity-55"
+          loading="lazy"
+        />
+        {/* Atmospheric dark gradient overlay for crisp text readability */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11, 14, 23, 0.88) 0%, rgba(11, 14, 23, 0.72) 50%, rgba(11, 14, 23, 0.92) 100%)',
+          }}
+        />
+        {/* Subtle ambient accent glows */}
+        <div className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#2DD4BF]/10 blur-[110px]" />
+        <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-[#D4A574]/10 blur-[120px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeading
-            eyebrow="Education"
-            title="Academic background."
-          />
+          <div className="mb-10 max-w-2xl sm:mb-12">
+            <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#2DD4BF]">
+              Education
+            </p>
+            <h2
+              id="education-heading"
+              className="font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl"
+            >
+              Academic{' '}
+              <span className="bg-gradient-to-r from-[#2DD4BF] to-[#8B5CF6] bg-clip-text text-transparent">
+                background.
+              </span>
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
+              Foundational schooling through undergraduate engineering in Computer Science &amp; AIML.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="relative space-y-5 before:absolute before:bottom-4 before:left-5 before:top-4 before:w-px before:bg-slate-200 dark:before:bg-[#293444]">
+        {/* 3-Tier Academic Timeline */}
+        <div className="relative space-y-6 before:absolute before:bottom-6 before:left-5 before:top-6 before:w-px before:bg-gradient-to-b before:from-[#2DD4BF]/60 before:via-[#8B5CF6]/40 before:to-transparent sm:before:left-6">
           {validEducation.map((edu, idx) => {
+            const Icon = LEVEL_ICONS[idx % LEVEL_ICONS.length];
             const showGrade = edu.grade && !isPlaceholder(edu.grade);
             const showDuration = edu.duration && !isPlaceholder(edu.duration);
+            const showInstitution =
+              edu.institution && !isPlaceholder(edu.institution);
             const cleanHighlights = (edu.highlights || []).filter(
               (h) => !isPlaceholder(h)
             );
 
             return (
-              <Reveal key={edu.degree} delay={idx * 0.05}>
-                <div className="relative flex gap-5 sm:gap-7">
-                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#2DD4BF]">
-                    <GraduationCap className="h-4 w-4" />
+              <Reveal key={edu.degree} delay={idx * 0.06}>
+                <div className="relative flex gap-4 sm:gap-7">
+                  {/* Timeline Node */}
+                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2DD4BF]/40 bg-[#131B26]/90 text-[#2DD4BF] shadow-[0_0_20px_-4px_rgba(45,212,191,0.35)] backdrop-blur-md sm:h-12 sm:w-12">
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
 
-                  <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
+                  {/* Glassmorphic Education Card */}
+                  <div className="flex-1 rounded-2xl border border-[#293444]/90 bg-[#131B26]/80 p-5 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 hover:border-[#2DD4BF]/45 hover:bg-[#131B26]/90 sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <h3 className="font-display text-base font-bold text-slate-900 dark:text-[#F1F5F9] sm:text-lg">
+                        {edu.level && (
+                          <span className="mb-2 inline-flex items-center rounded-full border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                            {edu.level}
+                          </span>
+                        )}
+                        <h3 className="font-display text-base font-bold text-[#F1F5F9] sm:text-lg">
                           {edu.degree}
                         </h3>
-                        <p className="mt-1 text-sm font-medium text-slate-700 dark:text-[#F1F5F9]/90">
-                          {edu.institution}
-                          {edu.location && (
-                            <span className="font-normal text-slate-500 dark:text-[#9CA3AF]">
-                              {' '}
-                              · {edu.location}
-                            </span>
-                          )}
-                        </p>
+                        {(showInstitution || edu.location) && (
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#CBD5E1]">
+                            {showInstitution && (
+                              <span className="font-medium text-[#F1F5F9]/90">
+                                {edu.institution}
+                              </span>
+                            )}
+                            {edu.location && (
+                              <span className="inline-flex items-center gap-1 text-xs text-[#9CA3AF]">
+                                <MapPin className="h-3.5 w-3.5 text-[#2DD4BF]/80" />
+                                {edu.location}
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
 
-                      <div className="flex flex-col items-start gap-1 sm:items-end">
-                        {showDuration && (
-                          <span className="font-mono text-xs text-slate-500 dark:text-[#9CA3AF]">
-                            {edu.duration}
-                          </span>
-                        )}
-                        {showGrade && (
-                          <span className="rounded-lg bg-white px-2.5 py-0.5 font-mono text-xs font-medium text-slate-900 ring-1 ring-slate-200 dark:bg-[#182230] dark:text-[#2DD4BF] dark:ring-[#293444]">
-                            {edu.grade}
-                          </span>
-                        )}
-                      </div>
+                      {(showDuration || showGrade) && (
+                        <div className="flex flex-col items-start gap-1.5 sm:items-end">
+                          {showDuration && (
+                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#293444] bg-[#0B0E17]/70 px-2.5 py-1 font-mono text-xs text-[#CBD5E1]">
+                              <Calendar className="h-3 w-3 text-[#2DD4BF]" />
+                              {edu.duration}
+                            </span>
+                          )}
+                          {showGrade && (
+                            <span className="rounded-lg border border-[#2DD4BF]/30 bg-[#182230]/90 px-2.5 py-0.5 font-mono text-xs font-medium text-[#2DD4BF]">
+                              {edu.grade}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {cleanHighlights.length > 0 && (
-                      <ul className="mt-3.5 space-y-1.5 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
+                      <ul className="mt-4 space-y-2 border-t border-[#293444]/70 pt-3.5 text-sm leading-relaxed text-[#9CA3AF]">
                         {cleanHighlights.map((h, i) => (
-                          <li key={i}>{h}</li>
+                          <li key={i} className="flex items-start gap-2.5">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF]" />
+                            <span>{h}</span>
+                          </li>
                         ))}
                       </ul>
                     )}
