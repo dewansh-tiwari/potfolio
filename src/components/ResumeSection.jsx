@@ -38,24 +38,24 @@ export default function ResumeSection() {
   return (
     <section
       id="resume"
-      className="border-b border-zinc-200/80 bg-zinc-50/50 py-16 dark:border-zinc-800/80 dark:bg-[#0C0C0F] sm:py-20"
+      className="border-b border-slate-200/80 bg-slate-50 py-16 dark:border-[#293444]/80 dark:bg-[#0B0E17] sm:py-20"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
             <SectionHeading
               index="09"
               eyebrow="Resume"
               title="Print-ready summary."
-              description="Preview a clean, ATS-friendly version below. Use Print / Save as PDF to export directly, or place your signed PDF at public/resume.pdf."
+              description="Preview an ATS-friendly version below. Use Print / Save as PDF to export directly, or place your signed PDF at public/resume.pdf."
             />
           </Reveal>
 
-          <Reveal delay={0.05} className="mb-12 flex flex-wrap gap-3">
+          <Reveal delay={0.05} className="mb-10 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
               <Printer className="h-4 w-4" />
               Print / Save PDF
@@ -63,7 +63,7 @@ export default function ResumeSection() {
             <a
               href={personal.resumeUrl || '#resume'}
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50"
             >
               <Download className="h-4 w-4" />
               Download PDF
@@ -75,9 +75,8 @@ export default function ResumeSection() {
         <Reveal>
           <div
             id="printable-resume"
-            className="mx-auto max-w-4xl rounded-lg border border-zinc-200 bg-white p-7 text-zinc-900 shadow-subtle sm:p-10"
+            className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-7 text-zinc-900 shadow-subtle dark:border-[#293444] sm:p-10"
           >
-            {/* Header */}
             <div className="border-b-2 border-zinc-900 pb-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-2xl font-bold text-zinc-900">
@@ -96,7 +95,6 @@ export default function ResumeSection() {
               </div>
             </div>
 
-            {/* Education */}
             <div className="mt-5">
               <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
                 Education
@@ -116,7 +114,6 @@ export default function ResumeSection() {
               </div>
             </div>
 
-            {/* Experience */}
             <div className="mt-5">
               <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
                 Experience
@@ -140,7 +137,6 @@ export default function ResumeSection() {
               </div>
             </div>
 
-            {/* Selected Projects */}
             <div className="mt-5">
               <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
                 Selected Projects
@@ -160,7 +156,6 @@ export default function ResumeSection() {
               </div>
             </div>
 
-            {/* Technical Skills */}
             <div className="mt-5">
               <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
                 Technical Skills

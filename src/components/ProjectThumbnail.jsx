@@ -14,9 +14,9 @@ export default function ProjectThumbnail({ project }) {
   }
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-zinc-200/80 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200/80 bg-slate-100 p-4 dark:border-[#293444] dark:bg-[#0B0E17]">
       {/* Subtle top-right category chip inside mockup backdrop */}
-      <div className="flex h-full w-full flex-col overflow-hidden rounded-md border border-zinc-200/90 bg-white shadow-sm transition-transform duration-500 group-hover:-translate-y-0.5 dark:border-zinc-700/80 dark:bg-zinc-900">
+      <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm transition-transform duration-500 group-hover:-translate-y-0.5 dark:border-[#293444] dark:bg-[#131B26]">
         {/* Window chrome */}
         <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/90 px-3 py-1.5 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center gap-1.5">

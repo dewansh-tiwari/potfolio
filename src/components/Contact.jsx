@@ -67,7 +67,6 @@ export default function Contact() {
 
     setStatus({ state: 'submitting', message: '' });
 
-    // If EmailJS credentials aren't configured yet, give transparent feedback
     if (!serviceId || !templateId || !publicKey) {
       setTimeout(() => {
         setStatus({
@@ -99,9 +98,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-white py-16 dark:bg-[#09090B] sm:py-20"
+      className="bg-white py-16 dark:bg-[#0B0E17] sm:py-20"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
             index="10"
@@ -112,16 +111,15 @@ export default function Contact() {
         </Reveal>
 
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Direct contact details */}
           <Reveal className="space-y-6 lg:col-span-5">
-            <div className="rounded-lg border border-zinc-200 bg-zinc-50/70 p-6 dark:border-zinc-800 dark:bg-zinc-900/60">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
                 Direct Email
               </p>
               <div className="mt-2 flex items-center justify-between gap-2">
                 <a
                   href={`mailto:${personal.email}`}
-                  className="truncate font-display text-base font-semibold text-zinc-900 hover:text-zinc-800 dark:text-white dark:hover:text-zinc-200"
+                  className="truncate font-display text-base font-semibold text-slate-900 hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
                 >
                   {personal.email}
                 </a>
@@ -129,7 +127,7 @@ export default function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:border-zinc-900 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-500"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#182230] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-white"
                 >
                   {copied ? (
                     <>
@@ -144,7 +142,7 @@ export default function Contact() {
                   )}
                 </button>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-[#9CA3AF]">
                 Usually responds within 24–48 hours for internship, hiring, or project inquiries.
               </p>
             </div>
@@ -153,44 +151,47 @@ export default function Contact() {
               <a
                 href={personal.social.linkedin}
                 target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:border-zinc-200"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50"
               >
                 <span className="inline-flex items-center gap-3">
-                  <Linkedin className="h-4 w-4 text-zinc-900 dark:text-zinc-200" />
+                  <Linkedin className="h-4 w-4 text-[#2DD4BF]" />
                   LinkedIn Profile
                 </span>
-                <span className="font-mono text-xs text-zinc-400">Connect ↗</span>
+                <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
+                  Connect ↗
+                </span>
               </a>
 
               <a
                 href={personal.social.github}
                 target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-4 py-3.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:border-zinc-200"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#8B5CF6]/50"
               >
                 <span className="inline-flex items-center gap-3">
-                  <Github className="h-4 w-4 text-zinc-900 dark:text-zinc-200" />
+                  <Github className="h-4 w-4 text-[#8B5CF6]" />
                   GitHub Repositories
                 </span>
-                <span className="font-mono text-xs text-zinc-400">Explore ↗</span>
+                <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
+                  Explore ↗
+                </span>
               </a>
             </div>
           </Reveal>
 
-          {/* Contact form */}
           <Reveal delay={0.06} className="lg:col-span-7">
             <form
               ref={formRef}
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-lg border border-zinc-200 bg-white p-6 shadow-subtle dark:border-zinc-800 dark:bg-zinc-900/60 sm:p-8"
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-subtle dark:border-[#293444] dark:bg-[#131B26] sm:p-8"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-[#F1F5F9]"
                   >
                     Name
                   </label>
@@ -202,21 +203,21 @@ export default function Contact() {
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.name)}
                     placeholder="Your name"
-                    className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
+                    className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                       errors.name
                         ? 'border-red-400 focus:border-red-500'
-                        : 'border-zinc-300 focus:border-zinc-900 dark:border-zinc-700'
+                        : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
                     }`}
                   />
                   {errors.name && (
-                    <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+                    <p className="mt-1 text-xs text-red-400">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-[#F1F5F9]"
                   >
                     Email
                   </label>
@@ -228,14 +229,14 @@ export default function Contact() {
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.email)}
                     placeholder="you@company.com"
-                    className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
+                    className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                       errors.email
                         ? 'border-red-400 focus:border-red-500'
-                        : 'border-zinc-300 focus:border-zinc-900 dark:border-zinc-700'
+                        : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
                     }`}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+                    <p className="mt-1 text-xs text-red-400">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -243,7 +244,7 @@ export default function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="subject"
-                  className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-[#F1F5F9]"
                 >
                   Subject
                 </label>
@@ -255,21 +256,21 @@ export default function Contact() {
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.subject)}
                   placeholder="Internship opportunity, collaboration, or question"
-                  className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
+                  className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                     errors.subject
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-zinc-300 focus:border-zinc-900 dark:border-zinc-700'
+                      : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
                   }`}
                 />
                 {errors.subject && (
-                  <p className="mt-1 text-xs text-red-500">{errors.subject}</p>
+                  <p className="mt-1 text-xs text-red-400">{errors.subject}</p>
                 )}
               </div>
 
               <div className="mt-5">
                 <label
                   htmlFor="message"
-                  className="mb-1.5 block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-[#F1F5F9]"
                 >
                   Message
                 </label>
@@ -281,24 +282,24 @@ export default function Contact() {
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.message)}
                   placeholder="Share a brief note about the role, project, or how I can help..."
-                  className={`w-full resize-y rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
+                  className={`w-full resize-y rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                     errors.message
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-zinc-300 focus:border-zinc-900 dark:border-zinc-700'
+                      : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
                   }`}
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs text-red-500">{errors.message}</p>
+                  <p className="mt-1 text-xs text-red-400">{errors.message}</p>
                 )}
               </div>
 
               {status.state !== 'idle' && status.message && (
                 <div
                   role="status"
-                  className={`mt-5 flex items-start gap-2.5 rounded-md border p-3 text-xs leading-relaxed ${
+                  className={`mt-5 flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed ${
                     status.state === 'error'
-                      ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300'
-                      : 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                      ? 'border-red-500/40 bg-red-500/10 text-red-300'
+                      : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   }`}
                 >
                   {status.state === 'error' ? (
@@ -314,7 +315,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status.state === 'submitting'}
-                  className="inline-flex items-center gap-2 rounded-md bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   {status.state === 'submitting' ? 'Sending...' : 'Send Message'}

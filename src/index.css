@@ -54,15 +54,28 @@
   }
 }
 
-/* Signature minimal dot matrix backdrop for dark-first developer portfolios */
+/* Subtle dotted-grid backdrop for developer dashboard aesthetic */
 .bg-arch-grid {
-  background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .dark .bg-arch-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Print stylesheet — turns the Resume section into a clean, ATS-ready PDF */
