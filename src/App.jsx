@@ -9,7 +9,6 @@ import Experience from './components/Experience';
 import Education from './components/Education';
 import CodingJourney from './components/CodingJourney';
 import Achievements from './components/Achievements';
-import Leadership from './components/Leadership';
 import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -51,7 +50,6 @@ export default function App() {
         <Education />
         <CodingJourney />
         <Achievements />
-        <Leadership />
         <ResumeSection />
         <Contact />
       </main>
