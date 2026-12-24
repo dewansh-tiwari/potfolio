@@ -305,8 +305,9 @@ export const portfolioData = {
     {
       level: 'Higher Secondary · Class XII',
       degree: 'Intermediate Degree (Class XII)',
-      institution: 'Senior Secondary Education (10+2)',
-      location: 'Uttar Pradesh',
+      institution: 'Uma Shankar Vidyapeeth',
+      institutionUrl: 'https://www.umashankarvidyapeeth.com/',
+      location: 'Barhalganj, Gorakhpur, Uttar Pradesh',
       duration: '2024',
       grade: '',
       highlights: [
@@ -317,8 +318,9 @@ export const portfolioData = {
     {
       level: 'Secondary · Class X',
       degree: 'High School Degree (Class X)',
-      institution: 'Secondary School Education (10th)',
-      location: 'Uttar Pradesh',
+      institution: 'Uma Shankar Vidyapeeth',
+      institutionUrl: 'https://www.umashankarvidyapeeth.com/',
+      location: 'Barhalganj, Gorakhpur, Uttar Pradesh',
       duration: '',
       grade: '',
       highlights: [

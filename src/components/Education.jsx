@@ -94,11 +94,21 @@ export default function Education({ education = portfolioData.education }) {
                         </h3>
                         {(showInstitution || edu.location) && (
                           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#CBD5E1]">
-                            {showInstitution && (
-                              <span className="font-medium text-[#F1F5F9]/90">
-                                {edu.institution}
-                              </span>
-                            )}
+                            {showInstitution &&
+                              (edu.institutionUrl ? (
+                                <a
+                                  href={edu.institutionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-medium text-[#F1F5F9]/90 underline decoration-[#2DD4BF]/40 underline-offset-4 transition-colors hover:text-[#2DD4BF]"
+                                >
+                                  {edu.institution}
+                                </a>
+                              ) : (
+                                <span className="font-medium text-[#F1F5F9]/90">
+                                  {edu.institution}
+                                </span>
+                              ))}
                             {edu.location && (
                               <span className="inline-flex items-center gap-1 text-xs text-[#9CA3AF]">
                                 <MapPin className="h-3.5 w-3.5 text-[#2DD4BF]/80" />
