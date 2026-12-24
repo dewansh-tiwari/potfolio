@@ -81,71 +81,94 @@ export default function Education({ education = portfolioData.education }) {
                   </div>
 
                   {/* Glassmorphic Education Card */}
-                  <div className="flex-1 rounded-2xl border border-[#293444]/90 bg-[#131B26]/80 p-5 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 hover:border-[#2DD4BF]/45 hover:bg-[#131B26]/90 sm:p-6">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        {edu.level && (
-                          <span className="mb-2 inline-flex items-center rounded-full border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
-                            {edu.level}
-                          </span>
-                        )}
-                        <h3 className="font-display text-base font-bold text-[#F1F5F9] sm:text-lg">
-                          {edu.degree}
-                        </h3>
-                        {(showInstitution || edu.location) && (
-                          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#CBD5E1]">
-                            {showInstitution &&
-                              (edu.institutionUrl ? (
-                                <a
-                                  href={edu.institutionUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="font-medium text-[#F1F5F9]/90 underline decoration-[#2DD4BF]/40 underline-offset-4 transition-colors hover:text-[#2DD4BF]"
-                                >
-                                  {edu.institution}
-                                </a>
-                              ) : (
-                                <span className="font-medium text-[#F1F5F9]/90">
-                                  {edu.institution}
+                  <div className="relative flex-1 overflow-hidden rounded-2xl border border-[#293444]/90 bg-[#131B26]/80 p-5 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 hover:border-[#2DD4BF]/45 hover:bg-[#131B26]/90 sm:p-6">
+                    {edu.backgroundImage && (
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        aria-hidden="true"
+                      >
+                        <img
+                          src={edu.backgroundImage}
+                          alt=""
+                          className="h-full w-full object-cover object-center opacity-35 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              'linear-gradient(120deg, rgba(19, 27, 38, 0.92) 0%, rgba(19, 27, 38, 0.78) 55%, rgba(19, 27, 38, 0.88) 100%)',
+                          }}
+                        />
+                      </div>
+                    )}
+
+                    <div className="relative z-10">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          {edu.level && (
+                            <span className="mb-2 inline-flex items-center rounded-full border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                              {edu.level}
+                            </span>
+                          )}
+                          <h3 className="font-display text-base font-bold text-[#F1F5F9] sm:text-lg">
+                            {edu.degree}
+                          </h3>
+                          {(showInstitution || edu.location) && (
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#CBD5E1]">
+                              {showInstitution &&
+                                (edu.institutionUrl ? (
+                                  <a
+                                    href={edu.institutionUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-medium text-[#F1F5F9]/90 underline decoration-[#2DD4BF]/40 underline-offset-4 transition-colors hover:text-[#2DD4BF]"
+                                  >
+                                    {edu.institution}
+                                  </a>
+                                ) : (
+                                  <span className="font-medium text-[#F1F5F9]/90">
+                                    {edu.institution}
+                                  </span>
+                                ))}
+                              {edu.location && (
+                                <span className="inline-flex items-center gap-1 text-xs text-[#9CA3AF]">
+                                  <MapPin className="h-3.5 w-3.5 text-[#2DD4BF]/80" />
+                                  {edu.location}
                                 </span>
-                              ))}
-                            {edu.location && (
-                              <span className="inline-flex items-center gap-1 text-xs text-[#9CA3AF]">
-                                <MapPin className="h-3.5 w-3.5 text-[#2DD4BF]/80" />
-                                {edu.location}
+                              )}
+                            </div>
+                          )}
+                        </div>
+
+                        {(showDuration || showGrade) && (
+                          <div className="flex flex-col items-start gap-1.5 sm:items-end">
+                            {showDuration && (
+                              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#293444] bg-[#0B0E17]/70 px-2.5 py-1 font-mono text-xs text-[#CBD5E1]">
+                                <Calendar className="h-3 w-3 text-[#2DD4BF]" />
+                                {edu.duration}
+                              </span>
+                            )}
+                            {showGrade && (
+                              <span className="rounded-lg border border-[#2DD4BF]/30 bg-[#182230]/90 px-2.5 py-0.5 font-mono text-xs font-medium text-[#2DD4BF]">
+                                {edu.grade}
                               </span>
                             )}
                           </div>
                         )}
                       </div>
 
-                      {(showDuration || showGrade) && (
-                        <div className="flex flex-col items-start gap-1.5 sm:items-end">
-                          {showDuration && (
-                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#293444] bg-[#0B0E17]/70 px-2.5 py-1 font-mono text-xs text-[#CBD5E1]">
-                              <Calendar className="h-3 w-3 text-[#2DD4BF]" />
-                              {edu.duration}
-                            </span>
-                          )}
-                          {showGrade && (
-                            <span className="rounded-lg border border-[#2DD4BF]/30 bg-[#182230]/90 px-2.5 py-0.5 font-mono text-xs font-medium text-[#2DD4BF]">
-                              {edu.grade}
-                            </span>
-                          )}
-                        </div>
+                      {cleanHighlights.length > 0 && (
+                        <ul className="mt-4 space-y-2 border-t border-[#293444]/70 pt-3.5 text-sm leading-relaxed text-[#9CA3AF]">
+                          {cleanHighlights.map((h, i) => (
+                            <li key={i} className="flex items-start gap-2.5">
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF]" />
+                              <span>{h}</span>
+                            </li>
+                          ))}
+                        </ul>
                       )}
                     </div>
-
-                    {cleanHighlights.length > 0 && (
-                      <ul className="mt-4 space-y-2 border-t border-[#293444]/70 pt-3.5 text-sm leading-relaxed text-[#9CA3AF]">
-                        {cleanHighlights.map((h, i) => (
-                          <li key={i} className="flex items-start gap-2.5">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2DD4BF]" />
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                   </div>
                 </div>
               </Reveal>

@@ -293,10 +293,12 @@ export const portfolioData = {
     {
       level: 'Undergraduate · B.Tech',
       degree: 'Bachelor of Technology (B.Tech) in Computer Science & Engineering (AIML)',
-      institution: 'Rajkumar Goel Institute of Technology, Ghaziabad',
-      location: 'Ghaziabad, Uttar Pradesh',
+      institution: 'Raj Kumar Goel Institute of Technology (RKGIT), Ghaziabad',
+      institutionUrl: 'https://www.rkgit.edu.in/',
+      location: '5 KM Stone, Delhi-Meerut Road, Ghaziabad, Uttar Pradesh',
       duration: '2024 – 2028',
       grade: '',
+      backgroundImage: '/images/rkgit-bg.jpg',
       highlights: [
         'Specialization: Artificial Intelligence & Machine Learning (CSE-AIML).',
         'Relevant Coursework: Data Structures & Algorithms, C++ Programming, Object-Oriented Programming, DBMS, Operating Systems, Web Technologies.',
