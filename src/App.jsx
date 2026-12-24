@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import BentoHighlights from './components/BentoHighlights';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -42,7 +41,6 @@ export default function App() {
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Hero />
-        <BentoHighlights />
         <About />
         <Skills />
         <Projects />
