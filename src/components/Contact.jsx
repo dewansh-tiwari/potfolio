@@ -200,6 +200,7 @@ export default function Contact() {
                     type="text"
                     value={form.name}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.name)}
                     placeholder="Your name"
                     className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
                       errors.name
@@ -225,6 +226,7 @@ export default function Contact() {
                     type="email"
                     value={form.email}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.email)}
                     placeholder="you@company.com"
                     className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
                       errors.email
@@ -251,6 +253,7 @@ export default function Contact() {
                   type="text"
                   value={form.subject}
                   onChange={handleChange}
+                  aria-invalid={Boolean(errors.subject)}
                   placeholder="Internship opportunity, collaboration, or question"
                   className={`w-full rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
                     errors.subject
@@ -276,6 +279,7 @@ export default function Contact() {
                   rows={5}
                   value={form.message}
                   onChange={handleChange}
+                  aria-invalid={Boolean(errors.message)}
                   placeholder="Share a brief note about the role, project, or how I can help..."
                   className={`w-full resize-y rounded-md border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:bg-zinc-950 dark:text-white ${
                     errors.message

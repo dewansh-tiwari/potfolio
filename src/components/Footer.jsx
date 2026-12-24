@@ -63,40 +63,48 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-4 text-zinc-500 dark:text-zinc-400">
-            <a
-              href={personal.social.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="transition-colors hover:text-zinc-900 dark:hover:text-white"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-            <a
-              href={personal.social.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="transition-colors hover:text-zinc-900 dark:hover:text-white"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
-            <a
-              href={personal.social.leetcode}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LeetCode"
-              className="transition-colors hover:text-zinc-900 dark:hover:text-white"
-            >
-              <Code2 className="h-4 w-4" />
-            </a>
-            <a
-              href={`mailto:${personal.email}`}
-              aria-label="Email"
-              className="transition-colors hover:text-zinc-900 dark:hover:text-white"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
+            {personal.social.github && (
+              <a
+                href={personal.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="transition-colors hover:text-zinc-900 dark:hover:text-white"
+              >
+                <Github className="h-4 w-4" />
+              </a>
+            )}
+            {personal.social.linkedin && (
+              <a
+                href={personal.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="transition-colors hover:text-zinc-900 dark:hover:text-white"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
+            )}
+            {personal.social.leetcode && (
+              <a
+                href={personal.social.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode"
+                className="transition-colors hover:text-zinc-900 dark:hover:text-white"
+              >
+                <Code2 className="h-4 w-4" />
+              </a>
+            )}
+            {personal.email && (
+              <a
+                href={`mailto:${personal.email}`}
+                aria-label="Email"
+                className="transition-colors hover:text-zinc-900 dark:hover:text-white"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>

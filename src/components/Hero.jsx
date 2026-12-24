@@ -17,8 +17,8 @@ export default function Hero() {
     { label: 'GitHub', href: personal.social.github, icon: Github },
     { label: 'LinkedIn', href: personal.social.linkedin, icon: Linkedin },
     { label: 'LeetCode', href: personal.social.leetcode, icon: Code2 },
-    { label: 'Email', href: `mailto:${personal.email}`, icon: Mail },
-  ];
+    { label: 'Email', href: personal.email ? `mailto:${personal.email}` : '', icon: Mail },
+  ].filter((item) => Boolean(item.href));
 
   return (
     <section
@@ -97,7 +97,7 @@ export default function Hero() {
                   key={label}
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
                   className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
                 >

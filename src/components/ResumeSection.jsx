@@ -10,6 +10,31 @@ export default function ResumeSection() {
     window.print();
   };
 
+  const handleDownload = async (e) => {
+    if (!personal.resumeUrl) {
+      e.preventDefault();
+      window.print();
+      return;
+    }
+    e.preventDefault();
+    try {
+      const res = await fetch(personal.resumeUrl, { method: 'HEAD' });
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('pdf')) {
+        const link = document.createElement('a');
+        link.href = personal.resumeUrl;
+        link.download = `${personal.fullName.replace(/\s+/g, '_')}_Resume.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        return;
+      }
+    } catch {
+      // Fall through to print-to-PDF if static PDF is unavailable
+    }
+    window.print();
+  };
+
   return (
     <section
       id="resume"
@@ -36,8 +61,8 @@ export default function ResumeSection() {
               Print / Save PDF
             </button>
             <a
-              href={personal.resumeUrl}
-              download
+              href={personal.resumeUrl || '#resume'}
+              onClick={handleDownload}
               className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500"
             >
               <Download className="h-4 w-4" />
