@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 export default function DropCursor() {
-  const dropRef = useRef(null);
-  const trailRef = useRef(null);
+  const dotRef = useRef(null);
+  const ringRef = useRef(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -12,40 +12,33 @@ export default function DropCursor() {
     if (!finePointer || reducedMotion) return;
 
     setEnabled(true);
+    document.documentElement.classList.add('custom-cursor-active');
 
     let mouseX = -100;
     let mouseY = -100;
-    let dropX = -100;
-    let dropY = -100;
-    let trailX = -100;
-    let trailY = -100;
+    let ringX = -100;
+    let ringY = -100;
     let isHovering = false;
     let isPressed = false;
     let isVisible = false;
     let rafId = null;
 
     const updateTransform = () => {
-      const dx = mouseX - dropX;
-      const dy = mouseY - dropY;
+      ringX += (mouseX - ringX) * 0.2;
+      ringY += (mouseY - ringY) * 0.2;
 
-      dropX += dx * 0.28;
-      dropY += dy * 0.28;
-
-      trailX += (mouseX - trailX) * 0.14;
-      trailY += (mouseY - trailY) * 0.14;
-
-      const scale = isPressed ? 0.8 : isHovering ? 1.35 : 1;
-      const speed = Math.min(Math.hypot(dx, dy) * 0.015, 0.35);
+      const dotScale = isPressed ? 0.7 : isHovering ? 1.4 : 1;
+      const ringScale = isPressed ? 0.85 : isHovering ? 1.65 : 1;
       const opacity = isVisible ? 1 : 0;
 
-      if (dropRef.current) {
-        dropRef.current.style.transform = `translate3d(${dropX}px, ${dropY}px, 0) translate(-50%, -50%) scale(${scale + speed * 0.3}, ${scale - speed * 0.15})`;
-        dropRef.current.style.opacity = String(opacity);
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${dotScale})`;
+        dotRef.current.style.opacity = String(opacity);
       }
 
-      if (trailRef.current) {
-        trailRef.current.style.transform = `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%) scale(${isHovering ? 1.5 : 1})`;
-        trailRef.current.style.opacity = String(isVisible ? 0.45 : 0);
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ringScale})`;
+        ringRef.current.style.opacity = String(isVisible ? (isHovering ? 0.9 : 0.5) : 0);
       }
 
       rafId = window.requestAnimationFrame(updateTransform);
@@ -55,10 +48,8 @@ export default function DropCursor() {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (!isVisible) {
-        dropX = mouseX;
-        dropY = mouseY;
-        trailX = mouseX;
-        trailY = mouseY;
+        ringX = mouseX;
+        ringY = mouseY;
         isVisible = true;
       }
 
@@ -94,6 +85,7 @@ export default function DropCursor() {
     rafId = window.requestAnimationFrame(updateTransform);
 
     return () => {
+      document.documentElement.classList.remove('custom-cursor-active');
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
@@ -110,30 +102,17 @@ export default function DropCursor() {
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden print:hidden"
       aria-hidden="true"
     >
-      {/* Soft trailing droplet aura */}
+      {/* Subtle outer trailing ring */}
       <div
-        ref={trailRef}
-        className="fixed left-0 top-0 h-7 w-7 rounded-full opacity-0 transition-opacity duration-300 will-change-transform"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(45,212,191,0.35) 0%, rgba(99,102,241,0.18) 55%, rgba(139,92,246,0) 75%)',
-          filter: 'blur(3px)',
-        }}
+        ref={ringRef}
+        className="fixed left-0 top-0 h-7 w-7 rounded-full border border-[#2DD4BF]/70 opacity-0 transition-opacity duration-200 will-change-transform"
       />
 
-      {/* Main small glossy water drop */}
+      {/* Crisp small dot cursor */}
       <div
-        ref={dropRef}
-        className="fixed left-0 top-0 h-4 w-4 opacity-0 transition-opacity duration-200 will-change-transform"
-      >
-        <div
-          className="h-full w-full -rotate-45 rounded-bl-full rounded-br-full rounded-tl-full shadow-[0_0_12px_rgba(45,212,191,0.75)]"
-          style={{
-            background:
-              'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92) 0%, rgba(45,212,191,0.95) 38%, rgba(99,102,241,0.9) 100%)',
-          }}
-        />
-      </div>
+        ref={dotRef}
+        className="fixed left-0 top-0 h-2.5 w-2.5 rounded-full bg-[#2DD4BF] opacity-0 shadow-[0_0_10px_rgba(45,212,191,0.9)] transition-opacity duration-150 will-change-transform"
+      />
     </div>
   );
 }

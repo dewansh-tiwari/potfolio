@@ -65,6 +65,14 @@
   background-size: 24px 24px;
 }
 
+/* Hide default laptop/system cursor when custom dot cursor is active */
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
