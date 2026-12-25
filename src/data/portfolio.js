@@ -325,7 +325,7 @@ export const portfolioData = {
       institution: 'Uma Shankar Vidyapeeth',
       institutionUrl: 'https://www.umashankarvidyapeeth.com/',
       location: 'Barhalganj, Gorakhpur, Uttar Pradesh',
-      duration: '',
+      duration: '2022',
       grade: '',
       backgroundImage: '/images/usv-bg.jpg',
       backgroundPosition: 'center 45%',
