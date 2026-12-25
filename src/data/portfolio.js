@@ -177,6 +177,33 @@ export const portfolioData = {
         },
       ],
     },
+    {
+      id: 'ecommerce-website',
+      title: 'E-Commerce Website',
+      category: 'Frontend',
+      year: '2026',
+      tagline: 'Responsive online storefront for browsing products, viewing details, and managing a shopping cart.',
+      thumbnailType: 'ecommerce',
+      thumbnailUrl: '',
+      problem:
+        'Online shoppers need a clean, fast, and easy-to-navigate storefront to browse products and manage their cart seamlessly across devices.',
+      solution:
+        'Built and deployed a responsive E-Commerce Website on Vercel with intuitive product browsing, clear pricing cards, and smooth cart interactions.',
+      features: [
+        'Clean, responsive product catalog layout for desktop and mobile',
+        'Product cards with pricing, quick actions, and clear visual hierarchy',
+        'Shopping cart workflow for adding and reviewing selected items',
+        'Deployed live on Vercel for instant access',
+      ],
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+      contribution:
+        'Designed, developed, and deployed the E-Commerce Website to Vercel end-to-end.',
+      challenges:
+        'Balanced product card density, responsive grid layout, and smooth cart interaction across mobile and desktop viewports.',
+      githubUrl: 'https://github.com/dewansh-tiwari',
+      liveUrl: 'https://e-commerce-website-pearl-beta.vercel.app/',
+      metrics: 'Live on Vercel',
+    },
   ],
 
   education: [
