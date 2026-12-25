@@ -178,31 +178,57 @@ export const portfolioData = {
       ],
     },
     {
-      id: 'ecommerce-website',
-      title: 'E-Commerce Website',
+      id: 'big-market',
+      title: 'Big Market — 10-Min Groceries',
       category: 'Frontend',
       year: '2026',
-      tagline: 'Responsive online storefront for browsing products, viewing details, and managing a shopping cart.',
+      tagline: 'Quick-commerce grocery storefront with smart search, SuperCoins rewards, category browsing, and Big Market AI support.',
       thumbnailType: 'ecommerce',
-      thumbnailUrl: '',
+      thumbnailUrl: '/images/bigmarket-preview.jpg',
       problem:
-        'Online shoppers need a clean, fast, and easy-to-navigate storefront to browse products and manage their cart seamlessly across devices.',
+        'Everyday grocery shopping online often feels slow and cluttered, making it hard to find fresh items quickly, apply offers, and track rewards.',
       solution:
-        'Built and deployed a responsive E-Commerce Website on Vercel with intuitive product browsing, clear pricing cards, and smooth cart interactions.',
+        'Built and deployed Big Market on Vercel — a fast, modern quick-commerce grocery storefront with location-based delivery, category filters, promo offers, basket tracking, and an AI help assistant.',
       features: [
-        'Clean, responsive product catalog layout for desktop and mobile',
-        'Product cards with pricing, quick actions, and clear visual hierarchy',
-        'Shopping cart workflow for adding and reviewing selected items',
-        'Deployed live on Vercel for instant access',
+        'Location selector, voice-ready search bar, wishlist, login, and live basket counter',
+        'Quick category pills across Fruits & Vegetables, Dairy, Bakery, Snacks, Beverages & Rice',
+        'Welcome promo banner (WELCOME100) and SuperCoins cash-back rewards system',
+        'Built-in Big Market AI assistant for instant order and delivery help',
       ],
       technologies: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
       contribution:
-        'Designed, developed, and deployed the E-Commerce Website to Vercel end-to-end.',
+        'Designed, developed, and deployed Big Market to Vercel end-to-end.',
       challenges:
-        'Balanced product card density, responsive grid layout, and smooth cart interaction across mobile and desktop viewports.',
+        'Structuring rich storefront features—promos, rewards, categories, basket, and AI chat—into a clean, responsive layout that remains easy to scan.',
       githubUrl: 'https://github.com/dewansh-tiwari',
       liveUrl: 'https://e-commerce-website-pearl-beta.vercel.app/',
       metrics: 'Live on Vercel',
+      demoSteps: [
+        {
+          title: 'Set Delivery Location & Search Items',
+          description:
+            'Choose your delivery area (e.g., Bandra West, 400050) and search groceries by name using typing or voice search.',
+          highlight: { top: 6, left: 22, width: 43, height: 8 },
+        },
+        {
+          title: 'Browse Categories Quickly',
+          description:
+            'Switch between Fruits & Vegetables, Dairy & Breakfast, Bakery, Snacks, Beverages, Instant Food, and Rice & Atta.',
+          highlight: { top: 16, left: 5, width: 89, height: 8 },
+        },
+        {
+          title: 'Explore Deals, Coins & My Basket',
+          description:
+            'Check your SuperCoins balance, save favorites to your wishlist, apply promo code WELCOME100, and review items in My Basket.',
+          highlight: { top: 6, left: 64, width: 31, height: 8 },
+        },
+        {
+          title: 'Get Instant Help with Big Market AI',
+          description:
+            'Click the floating Big Market AI assistant at the bottom-right anytime for instant order and delivery support.',
+          highlight: { top: 82, left: 77, width: 22, height: 16 },
+        },
+      ],
     },
   ],
 
