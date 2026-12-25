@@ -8,63 +8,43 @@ const isPlaceholder = (value) =>
 
 const LEVEL_ICONS = [GraduationCap, BookOpen, Award];
 
-function CardBackground({ images, interval = 4500 }) {
+function CardBackgroundSlideshow({ images = [], position = 'center_62%', intervalMs = 4500 }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (!images || images.length <= 1) return undefined;
+    if (images.length <= 1) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % images.length);
-    }, interval);
+    }, intervalMs);
     return () => clearInterval(timer);
-  }, [images, interval]);
+  }, [images.length, intervalMs]);
 
-  if (!images || images.length === 0) return null;
+  if (!images.length) return null;
+
+  const objectPosClass =
+    position === 'center' ? 'object-center' : 'object-[center_62%]';
 
   return (
-    <>
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        {images.map((src, i) => {
-          const isActive = i === activeIndex;
-          return (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              className={`absolute inset-0 h-full w-full object-cover object-[center_62%] brightness-75 contrast-110 transition-opacity duration-1000 ease-in-out ${
-                isActive ? 'opacity-75' : 'opacity-0'
-              }`}
-              loading="lazy"
-            />
-          );
-        })}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(120deg, rgba(11, 14, 23, 0.78) 0%, rgba(11, 14, 23, 0.55) 55%, rgba(11, 14, 23, 0.70) 100%)',
-          }}
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          className={`absolute inset-0 h-full w-full object-cover ${objectPosClass} brightness-75 contrast-110 transition-opacity duration-1000 ease-in-out ${
+            i === activeIndex ? 'opacity-75' : 'opacity-0'
+          }`}
+          loading="lazy"
         />
-      </div>
-
-      {images.length > 1 && (
-        <div className="absolute bottom-3.5 right-4 z-20 flex items-center gap-1.5">
-          {images.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setActiveIndex(i)}
-              aria-label={`Show background slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === activeIndex
-                  ? 'w-4 bg-[#2DD4BF]'
-                  : 'w-1.5 bg-white/40 hover:bg-white/70'
-              }`}
-            />
-          ))}
-        </div>
-      )}
-    </>
+      ))}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(120deg, rgba(11, 14, 23, 0.78) 0%, rgba(11, 14, 23, 0.55) 55%, rgba(11, 14, 23, 0.70) 100%)',
+        }}
+      />
+    </div>
   );
 }
 
@@ -133,13 +113,6 @@ export default function Education({ education = portfolioData.education }) {
               (h) => !isPlaceholder(h)
             );
 
-            const bgImages =
-              edu.backgroundImages && edu.backgroundImages.length > 0
-                ? edu.backgroundImages
-                : edu.backgroundImage
-                  ? [edu.backgroundImage]
-                  : [];
-
             return (
               <Reveal key={edu.degree} delay={idx * 0.06}>
                 <div className="relative flex gap-4 sm:gap-7">
@@ -150,7 +123,16 @@ export default function Education({ education = portfolioData.education }) {
 
                   {/* Glassmorphic Education Card */}
                   <div className="relative flex-1 overflow-hidden rounded-2xl border border-[#293444]/90 bg-[#131B26]/80 p-5 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 hover:border-[#2DD4BF]/45 hover:bg-[#131B26]/90 sm:p-6">
-                    <CardBackground images={bgImages} />
+                    <CardBackgroundSlideshow
+                      images={
+                        edu.backgroundImages && edu.backgroundImages.length > 0
+                          ? edu.backgroundImages
+                          : edu.backgroundImage
+                          ? [edu.backgroundImage]
+                          : []
+                      }
+                      position={edu.backgroundPosition || 'center_62%'}
+                    />
 
                     <div className="relative z-10">
                       <div className="flex flex-wrap items-start justify-between gap-3">
