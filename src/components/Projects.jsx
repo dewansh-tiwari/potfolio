@@ -35,27 +35,41 @@ export default function Projects() {
             />
           </Reveal>
 
-          <Reveal delay={0.05} className="mb-10 flex flex-wrap gap-2">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/40 dark:hover:text-[#F1F5F9]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </Reveal>
+          {portfolioData.projects.length > 0 && (
+            <Reveal delay={0.05} className="mb-10 flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      isSelected
+                        ? 'bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] text-white shadow-sm'
+                        : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/40 dark:hover:text-[#F1F5F9]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </Reveal>
+          )}
         </div>
 
+        {filtered.length === 0 ? (
+          <Reveal>
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-14 text-center dark:border-[#293444] dark:bg-[#131B26]/60">
+              <p className="font-display text-base font-semibold text-slate-900 dark:text-[#F1F5F9]">
+                No projects listed yet
+              </p>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-[#9CA3AF]">
+                New projects will be added here soon.
+              </p>
+            </div>
+          </Reveal>
+        ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.04}>
@@ -146,6 +160,7 @@ export default function Projects() {
             </Reveal>
           ))}
         </div>
+        )}
       </div>
 
       <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />

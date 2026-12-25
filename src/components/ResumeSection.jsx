@@ -140,24 +140,26 @@ export default function ResumeSection() {
               </div>
             )}
 
-            <div className="mt-5">
-              <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
-                Selected Projects
-              </h4>
-              <div className="mt-2.5 space-y-2.5">
-                {projects.slice(0, 3).map((proj) => (
-                  <div key={proj.id} className="text-xs">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="font-semibold text-zinc-900">{proj.title}</p>
-                      <span className="font-mono text-[11px] text-zinc-500">
-                        {proj.technologies.slice(0, 4).join(', ')}
-                      </span>
+            {projects.length > 0 && (
+              <div className="mt-5">
+                <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">
+                  Selected Projects
+                </h4>
+                <div className="mt-2.5 space-y-2.5">
+                  {projects.slice(0, 3).map((proj) => (
+                    <div key={proj.id} className="text-xs">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-zinc-900">{proj.title}</p>
+                        <span className="font-mono text-[11px] text-zinc-500">
+                          {proj.technologies.slice(0, 4).join(', ')}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-zinc-700">{proj.tagline}</p>
                     </div>
-                    <p className="mt-0.5 text-zinc-700">{proj.tagline}</p>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="mt-5">
               <h4 className="border-b border-zinc-200 pb-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-900">

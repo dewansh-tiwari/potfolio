@@ -114,6 +114,7 @@ export default function BentoHighlights() {
           )}
 
           {/* Column 2: Engineering & AI */}
+          {engineeringProjects.length > 0 && (
           <Reveal delay={0.05} className="lg:col-span-4">
             <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-subtle dark:border-[#293444] dark:bg-[#131B26]">
               <div className="mb-4 flex items-center justify-between">
@@ -170,9 +171,17 @@ export default function BentoHighlights() {
               </div>
             </div>
           </Reveal>
+          )}
 
           {/* Column 3: Developer Overview (2 stacked cards) */}
-          <Reveal delay={0.1} className="flex flex-col gap-5 lg:col-span-3">
+          <Reveal
+            delay={0.1}
+            className={
+              featuredProject || engineeringProjects.length > 0
+                ? 'flex flex-col gap-5 lg:col-span-3'
+                : 'grid gap-5 md:grid-cols-2 lg:col-span-12'
+            }
+          >
             {/* Card 3A: Core Capabilities */}
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-subtle dark:border-[#293444] dark:bg-[#131B26]">
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
