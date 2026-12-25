@@ -52,7 +52,6 @@ export const portfolioData = {
       { label: 'Institution', value: 'RKGIT, Ghaziabad (2028)' },
       { label: 'Location', value: 'Ghaziabad, Uttar Pradesh' },
       { label: 'Focus Areas', value: 'Software Dev, C++ & Web Dev' },
-      { label: 'Availability', value: 'Internships, SWE & Freelance' },
     ],
     values: [
       {
