@@ -123,7 +123,34 @@ export const portfolioData = {
     },
   ],
 
-  projects: [],
+  projects: [
+    {
+      id: 'weather-app',
+      title: 'Weather App',
+      category: 'Frontend',
+      year: '2026',
+      tagline: 'Responsive web application for checking live weather conditions and forecasts.',
+      thumbnailType: 'weather',
+      thumbnailUrl: '',
+      problem:
+        'Needed a fast, distraction-free web app to check current weather conditions quickly across desktop and mobile devices.',
+      solution:
+        'Built and deployed a clean, responsive Weather App on Vercel that presents current weather information in an easy-to-read interface.',
+      features: [
+        'Clean, responsive layout for desktop and mobile screens',
+        'Quick weather lookup with clear metric display',
+        'Deployed live on Vercel for instant access',
+      ],
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+      contribution:
+        'Designed, developed, and deployed the Weather App to Vercel end-to-end.',
+      challenges:
+        'Kept the interface lightweight and readable across different screen sizes while presenting weather data clearly.',
+      githubUrl: '',
+      liveUrl: 'https://weather-app-rho-lac-12.vercel.app/',
+      metrics: 'Live on Vercel',
+    },
+  ],
 
   education: [
     {

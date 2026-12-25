@@ -86,15 +86,17 @@ export default function BentoHighlights() {
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                     <div className="flex items-center gap-2">
-                      <a
-                        href={featuredProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${featuredProject.title} GitHub`}
-                        className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:bg-[#182230] dark:hover:text-white"
-                      >
-                        <Github className="h-4 w-4" />
-                      </a>
+                      {featuredProject.githubUrl && (
+                        <a
+                          href={featuredProject.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${featuredProject.title} GitHub`}
+                          className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:bg-[#182230] dark:hover:text-white"
+                        >
+                          <Github className="h-4 w-4" />
+                        </a>
+                      )}
                       {featuredProject.liveUrl && (
                         <a
                           href={featuredProject.liveUrl}

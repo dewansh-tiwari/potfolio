@@ -32,6 +32,33 @@ export default function ProjectThumbnail({ project }) {
 
         {/* Distinct UI layout per project type */}
         <div className="flex-1 p-3">
+          {project.thumbnailType === 'weather' && (
+            <div className="flex h-full flex-col justify-between rounded-lg bg-gradient-to-br from-sky-900 via-slate-900 to-indigo-950 p-3 text-white">
+              <div className="flex items-center justify-between">
+                <span className="h-2.5 w-20 rounded-full bg-white/25" />
+                <span className="h-5 w-5 rounded-full bg-amber-300/90 shadow-[0_0_12px_rgba(252,211,77,0.7)]" />
+              </div>
+              <div className="flex items-end justify-between">
+                <div>
+                  <p className="font-display text-2xl font-bold leading-none">24°</p>
+                  <p className="mt-1 font-mono text-[8px] uppercase tracking-wider text-sky-200/80">
+                    Clear Sky
+                  </p>
+                </div>
+                <div className="flex gap-1.5">
+                  <div className="rounded bg-white/10 px-2 py-1 text-center">
+                    <p className="font-mono text-[7px] text-white/60">HUM</p>
+                    <p className="font-mono text-[8px] font-semibold">58%</p>
+                  </div>
+                  <div className="rounded bg-white/10 px-2 py-1 text-center">
+                    <p className="font-mono text-[7px] text-white/60">WIND</p>
+                    <p className="font-mono text-[8px] font-semibold">12 km/h</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {project.thumbnailType === 'devtrack' && (
             <div className="grid h-full grid-cols-3 gap-2">
               {['Backlog', 'In Progress', 'Done'].map((col, idx) => (
