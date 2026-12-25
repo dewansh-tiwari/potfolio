@@ -74,13 +74,43 @@ export default function Projects() {
           {filtered.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.04}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-subtle transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-elevated dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#2DD4BF]/45">
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2DD4BF]"
-                >
-                  <ProjectThumbnail project={project} />
-                </button>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2DD4BF]"
+                  >
+                    <ProjectThumbnail project={project} />
+                  </button>
+
+                  {/* Hover quick-visit overlay */}
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 bg-slate-950/65 opacity-0 backdrop-blur-[2px] transition-all duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:opacity-90 group-hover:translate-y-0"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Live Demo
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl border border-white/25 bg-[#131B26]/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:border-[#2DD4BF]/60 hover:bg-[#182230] group-hover:translate-y-0"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        GitHub
+                      </a>
+                    )}
+                  </div>
+                </div>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="mb-2 flex items-center justify-between gap-2">

@@ -147,7 +147,7 @@ export const portfolioData = {
         'Designed, developed, and deployed DewanSky to Vercel end-to-end.',
       challenges:
         'Organizing live weather metrics and PIN code lookup into a clean, uncluttered dashboard across screen sizes.',
-      githubUrl: '',
+      githubUrl: 'https://github.com/dewansh-tiwari',
       liveUrl: 'https://weather-app-rho-lac-12.vercel.app/',
       metrics: 'Live on Vercel',
     },
