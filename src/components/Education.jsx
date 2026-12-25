@@ -90,7 +90,7 @@ export default function Education({ education = portfolioData.education }) {
                         <img
                           src={edu.backgroundImage}
                           alt=""
-                          className="h-full w-full object-cover object-center opacity-35 transition-transform duration-500"
+                          className="h-full w-full object-cover object-[center_62%] opacity-40 transition-transform duration-500"
                           loading="lazy"
                         />
                         <div
