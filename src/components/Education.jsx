@@ -90,14 +90,14 @@ export default function Education({ education = portfolioData.education }) {
                         <img
                           src={edu.backgroundImage}
                           alt=""
-                          className="h-full w-full object-cover object-[center_62%] opacity-40 transition-transform duration-500"
+                          className="h-full w-full object-cover object-[center_62%] opacity-25 brightness-75 transition-transform duration-500"
                           loading="lazy"
                         />
                         <div
                           className="absolute inset-0"
                           style={{
                             background:
-                              'linear-gradient(120deg, rgba(19, 27, 38, 0.92) 0%, rgba(19, 27, 38, 0.78) 55%, rgba(19, 27, 38, 0.88) 100%)',
+                              'linear-gradient(120deg, rgba(11, 14, 23, 0.94) 0%, rgba(15, 22, 33, 0.86) 55%, rgba(11, 14, 23, 0.93) 100%)',
                           }}
                         />
                       </div>
