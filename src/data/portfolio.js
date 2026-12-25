@@ -125,27 +125,28 @@ export const portfolioData = {
 
   projects: [
     {
-      id: 'weather-app',
-      title: 'Weather App',
+      id: 'dewansky',
+      title: 'DewanSky — Weather App',
       category: 'Frontend',
       year: '2026',
-      tagline: 'Responsive web application for checking live weather conditions and forecasts.',
+      tagline: 'Live weather forecast app supporting Indian PIN codes, city search, and detailed atmospheric metrics.',
       thumbnailType: 'weather',
-      thumbnailUrl: '',
+      thumbnailUrl: '/images/dewansky-preview.jpg',
       problem:
-        'Needed a fast, distraction-free web app to check current weather conditions quickly across desktop and mobile devices.',
+        'Most weather apps feel cluttered and make it slow to look up exact local forecasts using Indian PIN codes.',
       solution:
-        'Built and deployed a clean, responsive Weather App on Vercel that presents current weather information in an easy-to-read interface.',
+        'Built and deployed DewanSky on Vercel — a clean, responsive weather dashboard supporting instant Indian PIN code and city search with rich forecast details.',
       features: [
-        'Clean, responsive layout for desktop and mobile screens',
-        'Quick weather lookup with clear metric display',
-        'Deployed live on Vercel for instant access',
+        'Search by Indian PIN code (e.g., 110001, 400001, 560001) or city name with GPS locate',
+        'Live forecast with temperature, feels-like, daily high/low, and condition summary',
+        'Detailed metrics for Humidity, Wind Speed, UV Index, Rain %, Pressure, and Visibility',
+        '°C / °F unit toggle, dark/light theme switch, sound toggle, and favorites support',
       ],
       technologies: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
       contribution:
-        'Designed, developed, and deployed the Weather App to Vercel end-to-end.',
+        'Designed, developed, and deployed DewanSky to Vercel end-to-end.',
       challenges:
-        'Kept the interface lightweight and readable across different screen sizes while presenting weather data clearly.',
+        'Organizing live weather metrics and PIN code lookup into a clean, uncluttered dashboard across screen sizes.',
       githubUrl: '',
       liveUrl: 'https://weather-app-rho-lac-12.vercel.app/',
       metrics: 'Live on Vercel',
