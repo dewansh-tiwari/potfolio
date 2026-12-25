@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Award, BookOpen, Calendar, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import Reveal from './Reveal';
@@ -7,63 +6,6 @@ const isPlaceholder = (value) =>
   !value || /\badd\b/i.test(value.trim());
 
 const LEVEL_ICONS = [GraduationCap, BookOpen, Award];
-
-function CardBackground({ image, images, objectPosition = 'center 62%', intervalMs = 4500 }) {
-  const slides = Array.isArray(images) && images.length > 0
-    ? images
-    : image
-      ? [image]
-      : [];
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (slides.length <= 1) return undefined;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [slides.length, intervalMs]);
-
-  if (slides.length === 0) return null;
-
-  return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      {slides.map((src, i) => (
-        <img
-          key={`${src}-${i}`}
-          src={src}
-          alt=""
-          style={{ objectPosition }}
-          className={`absolute inset-0 h-full w-full object-cover brightness-75 contrast-110 transition-opacity duration-1000 ease-in-out ${
-            i === activeIndex ? 'opacity-75' : 'opacity-0'
-          }`}
-          loading="lazy"
-        />
-      ))}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(120deg, rgba(11, 14, 23, 0.78) 0%, rgba(11, 14, 23, 0.55) 55%, rgba(11, 14, 23, 0.70) 100%)',
-        }}
-      />
-      {slides.length > 1 && (
-        <div className="absolute bottom-3 right-4 z-10 flex items-center gap-1.5">
-          {slides.map((src, i) => (
-            <span
-              key={`dot-${src}-${i}`}
-              className={`h-1.5 rounded-full transition-all duration-500 ${
-                i === activeIndex
-                  ? 'w-4 bg-[#2DD4BF]/90'
-                  : 'w-1.5 bg-[#F1F5F9]/35'
-              }`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function Education({ education = portfolioData.education }) {
   const validEducation = (education || []).filter(
@@ -140,12 +82,27 @@ export default function Education({ education = portfolioData.education }) {
 
                   {/* Glassmorphic Education Card */}
                   <div className="relative flex-1 overflow-hidden rounded-2xl border border-[#293444]/90 bg-[#131B26]/80 p-5 shadow-[0_18px_45px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 hover:border-[#2DD4BF]/45 hover:bg-[#131B26]/90 sm:p-6">
-                    <CardBackground
-                      image={edu.backgroundImage}
-                      images={edu.backgroundImages}
-                      objectPosition={edu.backgroundImages ? 'center center' : 'center 62%'}
-                      intervalMs={4500}
-                    />
+                    {edu.backgroundImage && (
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        aria-hidden="true"
+                      >
+                        <img
+                          src={edu.backgroundImage}
+                          alt=""
+                          style={{ objectPosition: edu.backgroundPosition || 'center 62%' }}
+                          className="h-full w-full object-cover opacity-75 brightness-75 contrast-110 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              'linear-gradient(120deg, rgba(11, 14, 23, 0.78) 0%, rgba(11, 14, 23, 0.55) 55%, rgba(11, 14, 23, 0.70) 100%)',
+                          }}
+                        />
+                      </div>
+                    )}
 
                     <div className="relative z-10">
                       <div className="flex flex-wrap items-start justify-between gap-3">
