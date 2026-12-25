@@ -8,6 +8,7 @@ import {
   Github,
   GraduationCap,
   Layers,
+  Play,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
@@ -53,7 +54,17 @@ export default function BentoHighlights() {
                   </button>
 
                   {/* Hover quick-visit overlay */}
-                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 bg-slate-950/65 opacity-0 backdrop-blur-[2px] transition-all duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
+                  <div className="pointer-events-none absolute inset-0 flex flex-wrap items-center justify-center gap-2.5 bg-slate-950/65 p-3 opacity-0 backdrop-blur-[2px] transition-all duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
+                    {featuredProject.demoSteps?.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(featuredProject)}
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-lg transition-all duration-300 hover:bg-slate-100 group-hover:translate-y-0"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current text-[#0F766E]" />
+                        Watch Demo
+                      </button>
+                    )}
                     {featuredProject.liveUrl && (
                       <a
                         href={featuredProject.liveUrl}

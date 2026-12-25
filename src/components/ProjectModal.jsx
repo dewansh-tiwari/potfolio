@@ -9,6 +9,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
+import ProjectDemoPlayer from './ProjectDemoPlayer';
 import ProjectThumbnail from './ProjectThumbnail';
 
 export default function ProjectModal({ project, onClose }) {
@@ -66,9 +67,13 @@ export default function ProjectModal({ project, onClose }) {
               </button>
             </div>
 
-            <div className="group">
-              <ProjectThumbnail project={project} />
-            </div>
+            {project.demoSteps?.length > 0 ? (
+              <ProjectDemoPlayer project={project} autoStart />
+            ) : (
+              <div className="group">
+                <ProjectThumbnail project={project} />
+              </div>
+            )}
 
             <div className="space-y-7 p-6 sm:p-8">
               <div>

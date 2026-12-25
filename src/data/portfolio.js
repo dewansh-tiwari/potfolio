@@ -150,6 +150,32 @@ export const portfolioData = {
       githubUrl: 'https://github.com/dewansh-tiwari',
       liveUrl: 'https://weather-app-rho-lac-12.vercel.app/',
       metrics: 'Live on Vercel',
+      demoSteps: [
+        {
+          title: 'Search by Indian PIN Code or City',
+          description:
+            'Enter any Indian PIN code (e.g., 110001, 400001, 560001) or city name in the search bar, or click the GPS icon to auto-detect your location.',
+          highlight: { top: 12, left: 24, width: 45, height: 11 },
+        },
+        {
+          title: 'Check the Live Forecast Card',
+          description:
+            'Instantly view the current temperature, feels-like value, daily high/low, sky condition, and local date & time.',
+          highlight: { top: 24, left: 2, width: 96, height: 55 },
+        },
+        {
+          title: 'Explore Detailed Weather Metrics',
+          description:
+            'Scroll down to review Humidity, Wind Speed, UV Index, Rain probability, Pressure, and Visibility cards at a glance.',
+          highlight: { top: 82, left: 1, width: 98, height: 18 },
+        },
+        {
+          title: 'Customize Units, Theme & Sound',
+          description:
+            'Use the top-right controls to toggle °C / °F, switch between dark and light mode, mute/unmute sound, or save favorite cities.',
+          highlight: { top: 14, left: 75, width: 22, height: 8 },
+        },
+      ],
     },
   ],
 
