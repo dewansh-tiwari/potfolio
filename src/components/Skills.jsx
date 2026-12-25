@@ -1,14 +1,32 @@
 import { useMemo, useState } from 'react';
 import {
+  Activity,
+  BarChart3,
   Binary,
   BookOpen,
+  Braces,
   Cloud,
   Code2,
+  Cpu,
   Database,
+  FileCode2,
+  Flame,
+  GitBranch,
+  Github,
+  Globe,
+  HardDrive,
+  Layers,
   Layout,
+  Network,
+  Palette,
+  Rocket,
   Server,
+  SlidersHorizontal,
   Sparkles,
+  Table2,
+  Terminal,
   Wrench,
+  Zap,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import Reveal from './Reveal';
@@ -26,21 +44,73 @@ const ICON_MAP = {
   Sparkles,
 };
 
+const SKILL_ICON_MAP = {
+  // Programming Languages
+  'C++': Code2,
+  JavaScript: Braces,
+  TypeScript: FileCode2,
+  'Python (Basic)': Terminal,
+  'Java (Basic)': Cpu,
+
+  // Frontend Development
+  HTML5: Globe,
+  CSS3: Palette,
+  'React.js': Layers,
+  Vite: Zap,
+
+  // Databases
+  SQL: Table2,
+  MySQL: Database,
+  MongoDB: HardDrive,
+
+  // DSA
+  'Arrays & Hashing': Layers,
+  'Trees & Graphs': Network,
+  'Dynamic Programming': Cpu,
+  'Greedy Algorithms': Rocket,
+  'Sliding Window': SlidersHorizontal,
+  'Complexity Analysis': Activity,
+
+  // Core CS
+  'Data Structures & Algorithms (DSA)': Binary,
+  'Design & Analysis of Algorithms (DAA)': Activity,
+  DBMS: Database,
+  'Operating Systems (OS)': Cpu,
+  'Data Analytics (DA)': BarChart3,
+
+  // Development Tools
+  Git: GitBranch,
+  GitHub: Github,
+  'Visual Studio Code': FileCode2,
+  'IntelliJ IDEA': Terminal,
+
+  // Currently Learning
+  'Full-Stack Development': Globe,
+  'DSA Patterns': Binary,
+  'Generative AI': Sparkles,
+};
+
+const getSkillIcon = (skillName, fallbackIcon) =>
+  SKILL_ICON_MAP[skillName] || fallbackIcon || Flame;
+
 const FILTER_GROUPS = [
-  { id: 'All', label: 'All Skills' },
+  { id: 'All', label: 'All Skills', icon: Sparkles },
   {
     id: 'Code',
     label: 'Languages & Web',
+    icon: Code2,
     categories: ['Programming Languages', 'Frontend Development', 'Databases'],
   },
   {
     id: 'CS',
     label: 'DSA & Core CS',
+    icon: Binary,
     categories: ['Data Structures & Algorithms', 'Core Computer Science'],
   },
   {
     id: 'Tools',
     label: 'Tools & Learning',
+    icon: Wrench,
     categories: ['Development Tools', 'Currently Learning'],
   },
 ];
@@ -75,17 +145,19 @@ export default function Skills() {
           >
             {FILTER_GROUPS.map((tab) => {
               const selected = activeTab === tab.id;
+              const TabIcon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     selected
                       ? 'bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
+                  <TabIcon className="h-3.5 w-3.5" />
                   {tab.label}
                 </button>
               );
@@ -133,14 +205,18 @@ export default function Skills() {
                   </div>
 
                   <ul className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#2DD4BF]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
-                      >
-                        {skill}
-                      </li>
-                    ))}
+                    {group.items.map((skill) => {
+                      const SkillIcon = getSkillIcon(skill, Icon);
+                      return (
+                        <li
+                          key={skill}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#2DD4BF]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
+                        >
+                          <SkillIcon className="h-3.5 w-3.5 shrink-0 text-[#2DD4BF]" />
+                          <span>{skill}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </Reveal>
