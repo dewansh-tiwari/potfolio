@@ -11,6 +11,7 @@ import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import DropCursor from './components/DropCursor';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -52,6 +53,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <DropCursor />
     </div>
   );
 }
