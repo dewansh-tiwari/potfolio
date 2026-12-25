@@ -312,6 +312,7 @@ export const portfolioData = {
       location: 'Barhalganj, Gorakhpur, Uttar Pradesh',
       duration: '2024',
       grade: '',
+      backgroundImage: '/images/usv-inter-bg.jpg',
       highlights: [
         'Completed Intermediate (Class XII) in 2024 with focus on Physics, Chemistry, and Mathematics.',
         'Built early problem-solving and logical reasoning foundations for computer science.',
@@ -325,6 +326,7 @@ export const portfolioData = {
       location: 'Barhalganj, Gorakhpur, Uttar Pradesh',
       duration: '',
       grade: '',
+      backgroundImage: '/images/usv-highschool-bg.jpg',
       highlights: [
         'Completed High School (Class X) with strong grounding in Mathematics, Science, and Computer fundamentals.',
       ],
