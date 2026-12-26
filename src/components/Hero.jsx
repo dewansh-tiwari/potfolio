@@ -12,7 +12,7 @@ import { portfolioData } from '../data/portfolio';
 
 const TYPE_SPEED_MS = 85;
 
-export default function Hero() {
+export default function Hero({ startIntro = true }) {
   const { personal } = portfolioData;
   const prefersReduced = useReducedMotion();
   const fullName = personal.fullName;
@@ -27,6 +27,8 @@ export default function Hero() {
       return;
     }
 
+    if (!startIntro) return;
+
     if (typedLength < fullName.length) {
       const timer = window.setTimeout(() => {
         setTypedLength((prev) => prev + 1);
@@ -38,7 +40,7 @@ export default function Hero() {
       setNameDone(true);
     }, 180);
     return () => window.clearTimeout(revealTimer);
-  }, [typedLength, fullName.length, prefersReduced]);
+  }, [typedLength, fullName.length, prefersReduced, startIntro]);
 
   const hasRealEmail =
     Boolean(personal.email) && !personal.email.includes('example.com');

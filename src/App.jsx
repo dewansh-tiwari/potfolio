@@ -21,6 +21,7 @@ export default function App() {
     }
     return 'dark';
   });
+  const [introDone, setIntroDone] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -40,10 +41,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#0B0E17] dark:text-[#F1F5F9]">
-      <IntroSplash />
+      <IntroSplash onComplete={() => setIntroDone(true)} />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
-        <Hero />
+        <Hero startIntro={introDone} />
         <About />
         <Skills />
         <Projects />
