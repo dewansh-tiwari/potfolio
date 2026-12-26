@@ -31,6 +31,7 @@ import {
 import { portfolioData } from '../data/portfolio';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
+import { getBrandLogo } from './SkillBrandLogo';
 
 const ICON_MAP = {
   Code2,
@@ -206,13 +207,16 @@ export default function Skills() {
 
                   <ul className="flex flex-wrap gap-2">
                     {group.items.map((skill) => {
+                      const brandLogo = getBrandLogo(skill);
                       const SkillIcon = getSkillIcon(skill, Icon);
                       return (
                         <li
                           key={skill}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#FB923C]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
+                          className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#FB923C]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
                         >
-                          <SkillIcon className="h-3.5 w-3.5 shrink-0 text-[#FB923C]" />
+                          {brandLogo || (
+                            <SkillIcon className="h-3.5 w-3.5 shrink-0 text-[#FB923C]" />
+                          )}
                           <span>{skill}</span>
                         </li>
                       );
