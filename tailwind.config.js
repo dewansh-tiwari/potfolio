@@ -15,9 +15,9 @@ export default {
         card: '#131B26',
         surface: '#182230',
         stroke: '#293444',
-        tealAccent: '#2DD4BF',
-        purpleAccent: '#8B5CF6',
-        blueAccent: '#6366F1',
+        tealAccent: '#FB923C',
+        purpleAccent: '#EA580C',
+        blueAccent: '#F97316',
       },
       boxShadow: {
         subtle: '0 1px 2px rgba(2, 6, 23, 0.06), 0 4px 16px rgba(2, 6, 23, 0.06)',

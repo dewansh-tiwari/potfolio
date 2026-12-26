@@ -52,11 +52,11 @@ export default function Hero() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -left-32 -top-28 h-96 w-96 rounded-full bg-[#2DD4BF]/12 blur-3xl dark:bg-[#2DD4BF]/10"
+        className="pointer-events-none absolute -left-32 -top-28 h-96 w-96 rounded-full bg-[#FB923C]/12 blur-3xl dark:bg-[#FB923C]/10"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute right-0 top-12 h-96 w-96 rounded-full bg-[#6366F1]/12 blur-3xl dark:bg-[#6366F1]/15"
+        className="pointer-events-none absolute right-0 top-12 h-96 w-96 rounded-full bg-[#F97316]/12 blur-3xl dark:bg-[#F97316]/15"
         aria-hidden="true"
       />
 
@@ -81,13 +81,13 @@ export default function Hero() {
             {/* Main heading with teal-to-purple gradient only on name */}
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 dark:text-[#F1F5F9] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
               Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] bg-clip-text text-transparent">
                 {personal.fullName}
               </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#2DD4BF] sm:text-sm">
+            <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-[#FB923C] sm:text-sm">
               {personal.title}
             </p>
 
@@ -111,14 +111,14 @@ export default function Hero() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#resume"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26]/90 dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/60"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26]/90 dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/60"
               >
                 <Download className="h-4 w-4" />
                 View Resume
@@ -134,7 +134,7 @@ export default function Hero() {
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={label}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#293444] dark:bg-[#131B26]/70 dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-[#F1F5F9]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#293444] dark:bg-[#131B26]/70 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9]"
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{label}</span>
@@ -153,7 +153,7 @@ export default function Hero() {
             <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
               {/* Subtle ambient halo behind portrait */}
               <div
-                className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#2DD4BF]/20 via-[#6366F1]/15 to-[#8B5CF6]/20 blur-xl"
+                className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#FB923C]/20 via-[#F97316]/15 to-[#EA580C]/20 blur-xl"
                 aria-hidden="true"
               />
 
@@ -178,7 +178,7 @@ export default function Hero() {
                     <p className="font-display text-xs font-semibold text-white">
                       {personal.fullName}
                     </p>
-                    <p className="font-mono text-[11px] text-[#2DD4BF]">
+                    <p className="font-mono text-[11px] text-[#FB923C]">
                       B.Tech {personal.shortBranch} · Class of {personal.graduationYear}
                     </p>
                   </div>
@@ -193,9 +193,9 @@ export default function Hero() {
                   rel="noopener noreferrer"
                   animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
                   transition={floatTransition(0)}
-                  className="mt-3 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-glass backdrop-blur-md transition-colors hover:border-[#2DD4BF]/60 dark:border-[#293444] dark:bg-[#131B26]/95 sm:absolute sm:-right-6 sm:top-6 sm:mt-0 sm:max-w-[210px]"
+                  className="mt-3 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-glass backdrop-blur-md transition-colors hover:border-[#FB923C]/60 dark:border-[#293444] dark:bg-[#131B26]/95 sm:absolute sm:-right-6 sm:top-6 sm:mt-0 sm:max-w-[210px]"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2DD4BF]/15 text-[#2DD4BF]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FB923C]/15 text-[#FB923C]">
                     <Code2 className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -215,9 +215,9 @@ export default function Hero() {
                   href="#experience"
                   animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
                   transition={floatTransition(0.8)}
-                  className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-glass backdrop-blur-md transition-colors hover:border-[#8B5CF6]/60 dark:border-[#293444] dark:bg-[#131B26]/95 sm:absolute sm:-right-6 sm:bottom-20 sm:mt-0 sm:max-w-[225px]"
+                  className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-glass backdrop-blur-md transition-colors hover:border-[#EA580C]/60 dark:border-[#293444] dark:bg-[#131B26]/95 sm:absolute sm:-right-6 sm:bottom-20 sm:mt-0 sm:max-w-[225px]"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#8B5CF6]/15 text-[#8B5CF6]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EA580C]/15 text-[#EA580C]">
                     <Briefcase className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -244,14 +244,14 @@ export default function Hero() {
                     <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
                   </div>
                   <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                    <Terminal className="h-3 w-3 text-[#2DD4BF]" />
+                    <Terminal className="h-3 w-3 text-[#FB923C]" />
                     dev.ts
                   </span>
                 </div>
                 <pre className="overflow-x-auto font-mono text-[10.5px] leading-relaxed text-slate-300">
                   <code>
-                    <span className="text-[#8B5CF6]">const</span>{' '}
-                    <span className="text-[#2DD4BF]">developer</span> = {'{\n'}
+                    <span className="text-[#EA580C]">const</span>{' '}
+                    <span className="text-[#FB923C]">developer</span> = {'{\n'}
                     {'  '}name:{' '}
                     <span className="text-emerald-300">&quot;{personal.firstName}&quot;</span>,
                     {'\n'}

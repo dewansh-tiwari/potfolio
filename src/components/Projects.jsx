@@ -46,8 +46,8 @@ export default function Projects() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] text-white shadow-sm'
-                        : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/40 dark:hover:text-[#F1F5F9]'
+                        ? 'bg-gradient-to-r from-[#FB923C] to-[#F97316] text-white shadow-sm'
+                        : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/40 dark:hover:text-[#F1F5F9]'
                     }`}
                   >
                     {cat}
@@ -73,12 +73,12 @@ export default function Projects() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.04}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-subtle transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-elevated dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#2DD4BF]/45">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-subtle transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-elevated dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#FB923C]/45">
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
-                    className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2DD4BF]"
+                    className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FB923C]"
                   >
                     <ProjectThumbnail project={project} />
                   </button>
@@ -91,7 +91,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:opacity-90 group-hover:translate-y-0"
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FB923C] to-[#F97316] px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:opacity-90 group-hover:translate-y-0"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         Live Demo
@@ -103,7 +103,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl border border-white/25 bg-[#131B26]/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:border-[#2DD4BF]/60 hover:bg-[#182230] group-hover:translate-y-0"
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl border border-white/25 bg-[#131B26]/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:border-[#FB923C]/60 hover:bg-[#182230] group-hover:translate-y-0"
                       >
                         <Github className="h-3.5 w-3.5" />
                         GitHub
@@ -114,7 +114,7 @@ export default function Projects() {
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-[#2DD4BF]">
+                    <span className="font-mono text-[11px] font-semibold text-[#FB923C]">
                       {project.category}
                     </span>
                     <span className="font-mono text-[11px] text-slate-400 dark:text-[#9CA3AF]">
@@ -127,7 +127,7 @@ export default function Projects() {
                     onClick={() => setActiveProject(project)}
                     className="text-left focus:outline-none"
                   >
-                    <h3 className="font-display text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:group-hover:text-[#2DD4BF]">
+                    <h3 className="font-display text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#FB923C] dark:text-[#F1F5F9] dark:group-hover:text-[#FB923C]">
                       {project.title}
                     </h3>
                   </button>
@@ -156,7 +156,7 @@ export default function Projects() {
                     <button
                       type="button"
                       onClick={() => setActiveProject(project)}
-                      className="inline-flex items-center gap-1 font-semibold text-slate-900 transition-colors hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
+                      className="inline-flex items-center gap-1 font-semibold text-slate-900 transition-colors hover:text-[#FB923C] dark:text-[#F1F5F9] dark:hover:text-[#FB923C]"
                     >
                       Read Case Study
                       <ArrowUpRight className="h-3.5 w-3.5" />

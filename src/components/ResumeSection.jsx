@@ -54,7 +54,7 @@ export default function ResumeSection() {
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
               <Printer className="h-4 w-4" />
               Print / Save PDF
@@ -62,7 +62,7 @@ export default function ResumeSection() {
             <a
               href={personal.resumeUrl || '#resume'}
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/50"
             >
               <Download className="h-4 w-4" />
               Download PDF

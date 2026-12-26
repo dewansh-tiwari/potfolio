@@ -109,9 +109,9 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
                 width: `${currentStep.highlight.width}%`,
                 height: `${currentStep.highlight.height}%`,
               }}
-              className="pointer-events-none absolute rounded-xl border-2 border-[#2DD4BF] shadow-[0_0_0_9999px_rgba(2,6,23,0.45),0_0_24px_rgba(45,212,191,0.65)]"
+              className="pointer-events-none absolute rounded-xl border-2 border-[#FB923C] shadow-[0_0_0_9999px_rgba(2,6,23,0.45),0_0_24px_rgba(251,146,60,0.65)]"
             >
-              <span className="absolute -top-3 left-2 inline-flex items-center gap-1 rounded-full bg-[#2DD4BF] px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950 shadow">
+              <span className="absolute -top-3 left-2 inline-flex items-center gap-1 rounded-full bg-[#FB923C] px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950 shadow">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-950" />
                 Step {stepIndex + 1}
               </span>
@@ -124,7 +124,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md ${
               isPlaying
-                ? 'border border-[#2DD4BF]/50 bg-slate-950/80 text-[#2DD4BF]'
+                ? 'border border-[#FB923C]/50 bg-slate-950/80 text-[#FB923C]'
                 : isStopped
                 ? 'border border-amber-400/50 bg-slate-950/80 text-amber-300'
                 : 'border border-emerald-400/50 bg-slate-950/80 text-emerald-300'
@@ -133,7 +133,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
             <span
               className={`h-1.5 w-1.5 rounded-full ${
                 isPlaying
-                  ? 'animate-pulse bg-[#2DD4BF]'
+                  ? 'animate-pulse bg-[#FB923C]'
                   : isStopped
                   ? 'bg-amber-300'
                   : 'bg-emerald-300'
@@ -158,7 +158,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
             <button
               type="button"
               onClick={handleStartOrResume}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FB923C] to-[#F97316] px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition-opacity hover:opacity-90"
             >
               <Play className="h-3 w-3 fill-current" />
               {isFinished ? 'Replay Demo' : 'Start Demo'}
@@ -184,7 +184,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
               className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[#1E293B]"
             >
               {idx < stepIndex && (
-                <span className="absolute inset-0 bg-[#2DD4BF]" />
+                <span className="absolute inset-0 bg-[#FB923C]" />
               )}
               {idx === stepIndex && isPlaying && (
                 <motion.span
@@ -192,11 +192,11 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
                   initial={{ width: '0%' }}
                   animate={{ width: '100%' }}
                   transition={{ duration: STEP_DURATION_MS / 1000, ease: 'linear' }}
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#2DD4BF] to-[#6366F1]"
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#FB923C] to-[#F97316]"
                 />
               )}
               {idx === stepIndex && !isPlaying && (
-                <span className="absolute inset-0 bg-[#2DD4BF]/70" />
+                <span className="absolute inset-0 bg-[#FB923C]/70" />
               )}
             </button>
           ))}
@@ -204,7 +204,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
 
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#2DD4BF]">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#FB923C]">
               How to Use · Step {stepIndex + 1} of {steps.length}
             </p>
             <h4 className="mt-0.5 font-display text-sm font-bold text-white sm:text-base">
@@ -220,7 +220,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous step"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#293444] bg-[#131B26] text-[#CBD5E1] transition-colors hover:border-[#2DD4BF]/50 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#293444] bg-[#131B26] text-[#CBD5E1] transition-colors hover:border-[#FB923C]/50 hover:text-white"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -228,7 +228,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
               type="button"
               onClick={handleNext}
               aria-label="Next step"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#293444] bg-[#131B26] text-[#CBD5E1] transition-colors hover:border-[#2DD4BF]/50 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#293444] bg-[#131B26] text-[#CBD5E1] transition-colors hover:border-[#FB923C]/50 hover:text-white"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -245,7 +245,7 @@ export default function ProjectDemoPlayer({ project, autoStart = true }) {
               <button
                 type="button"
                 onClick={handleReplay}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-3 py-1.5 text-xs font-semibold text-[#2DD4BF] transition-colors hover:bg-[#2DD4BF]/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#FB923C]/40 bg-[#FB923C]/10 px-3 py-1.5 text-xs font-semibold text-[#FB923C] transition-colors hover:bg-[#FB923C]/20"
               >
                 <RotateCcw className="h-3 w-3" />
                 {isStopped ? 'Resume / Replay' : 'Replay'}

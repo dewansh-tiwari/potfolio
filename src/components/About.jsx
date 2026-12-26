@@ -37,7 +37,7 @@ export default function About() {
                   key={item.title}
                   className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-[#293444] dark:bg-[#131B26]"
                 >
-                  <CheckCircle2 className="mb-2.5 h-4 w-4 text-[#2DD4BF]" />
+                  <CheckCircle2 className="mb-2.5 h-4 w-4 text-[#FB923C]" />
                   <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F1F5F9]">
                     {item.title}
                   </h3>
@@ -52,7 +52,7 @@ export default function About() {
           {/* Key facts card */}
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-subtle dark:border-[#293444] dark:bg-[#131B26] sm:p-7">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#2DD4BF]">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#FB923C]">
                 Snapshot
               </h3>
               <dl className="mt-5 divide-y divide-slate-200/80 dark:divide-[#293444]">

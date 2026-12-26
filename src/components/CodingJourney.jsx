@@ -39,20 +39,20 @@ export default function CodingJourney() {
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#2DD4BF]/50"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#FB923C]/50"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-display text-base font-bold text-slate-900 dark:text-[#F1F5F9]">
                       {profile.platform}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#2DD4BF]" />
+                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FB923C]" />
                   </div>
 
                   <div className="my-4">
                     <p className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F1F5F9]">
                       {hasMetric ? profile.metric : profile.handle}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-slate-700 dark:text-[#2DD4BF]">
+                    <p className="mt-1 text-xs font-medium text-slate-700 dark:text-[#FB923C]">
                       {profile.label}
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export default function CodingJourney() {
                     key={i}
                     className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2DD4BF]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FB923C]" />
                     <span>{item}</span>
                   </li>
                 ))}

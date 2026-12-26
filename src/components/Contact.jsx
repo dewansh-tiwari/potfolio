@@ -114,13 +114,13 @@ export default function Contact() {
           <Reveal className="space-y-6 lg:col-span-5">
             {hasRealEmail ? (
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#FB923C]">
                   Direct Email
                 </p>
                 <div className="mt-2 flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${personal.email}`}
-                    className="truncate font-display text-base font-semibold text-slate-900 hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
+                    className="truncate font-display text-base font-semibold text-slate-900 hover:text-[#FB923C] dark:text-[#F1F5F9] dark:hover:text-[#FB923C]"
                   >
                     {personal.email}
                   </a>
@@ -128,7 +128,7 @@ export default function Contact() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#182230] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#182230] dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-white"
                   >
                     {copied ? (
                       <>
@@ -149,7 +149,7 @@ export default function Contact() {
               </div>
             ) : (
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-[#293444] dark:bg-[#131B26]">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#FB923C]">
                   Availability
                 </p>
                 <p className="mt-2 font-display text-base font-semibold text-slate-900 dark:text-[#F1F5F9]">
@@ -166,10 +166,10 @@ export default function Contact() {
                 href={personal.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50"
+                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/50"
               >
                 <span className="inline-flex items-center gap-3">
-                  <Linkedin className="h-4 w-4 text-[#2DD4BF]" />
+                  <Linkedin className="h-4 w-4 text-[#FB923C]" />
                   LinkedIn Profile
                 </span>
                 <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
@@ -181,10 +181,10 @@ export default function Contact() {
                 href={personal.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#8B5CF6]/50"
+                className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#F1F5F9] dark:hover:border-[#EA580C]/50"
               >
                 <span className="inline-flex items-center gap-3">
-                  <Github className="h-4 w-4 text-[#8B5CF6]" />
+                  <Github className="h-4 w-4 text-[#EA580C]" />
                   GitHub Repositories
                 </span>
                 <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
@@ -217,10 +217,10 @@ export default function Contact() {
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.name)}
                     placeholder="Your name"
-                    className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
+                    className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FB923C]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                       errors.name
                         ? 'border-red-400 focus:border-red-500'
-                        : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
+                        : 'border-slate-300 focus:border-[#FB923C] dark:border-[#293444]'
                     }`}
                   />
                   {errors.name && (
@@ -243,10 +243,10 @@ export default function Contact() {
                     onChange={handleChange}
                     aria-invalid={Boolean(errors.email)}
                     placeholder="you@company.com"
-                    className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
+                    className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FB923C]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                       errors.email
                         ? 'border-red-400 focus:border-red-500'
-                        : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
+                        : 'border-slate-300 focus:border-[#FB923C] dark:border-[#293444]'
                     }`}
                   />
                   {errors.email && (
@@ -270,10 +270,10 @@ export default function Contact() {
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.subject)}
                   placeholder="Internship opportunity, collaboration, or question"
-                  className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
+                  className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FB923C]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                     errors.subject
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
+                      : 'border-slate-300 focus:border-[#FB923C] dark:border-[#293444]'
                   }`}
                 />
                 {errors.subject && (
@@ -296,10 +296,10 @@ export default function Contact() {
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.message)}
                   placeholder="Share a brief note about the role, project, or how I can help..."
-                  className={`w-full resize-y rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2DD4BF]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
+                  className={`w-full resize-y rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FB923C]/30 dark:bg-[#182230] dark:text-[#F1F5F9] ${
                     errors.message
                       ? 'border-red-400 focus:border-red-500'
-                      : 'border-slate-300 focus:border-[#2DD4BF] dark:border-[#293444]'
+                      : 'border-slate-300 focus:border-[#FB923C] dark:border-[#293444]'
                   }`}
                 />
                 {errors.message && (
@@ -329,7 +329,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status.state === 'submitting'}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   {status.state === 'submitting' ? 'Sending...' : 'Send Message'}

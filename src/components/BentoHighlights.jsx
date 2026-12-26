@@ -32,9 +32,9 @@ export default function BentoHighlights() {
           {/* Column 1: Featured Work */}
           {featuredProject && (
             <Reveal className="lg:col-span-5">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-subtle transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#2DD4BF]/40">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-subtle transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#FB923C]/40">
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-[#293444]">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FB923C]">
                     <Layers className="h-3.5 w-3.5" />
                     Featured Work
                   </span>
@@ -60,7 +60,7 @@ export default function BentoHighlights() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:opacity-90 group-hover:translate-y-0"
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FB923C] to-[#F97316] px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:opacity-90 group-hover:translate-y-0"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         Live Demo
@@ -72,7 +72,7 @@ export default function BentoHighlights() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl border border-white/25 bg-[#131B26]/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:border-[#2DD4BF]/60 hover:bg-[#182230] group-hover:translate-y-0"
+                        className="inline-flex translate-y-2 items-center gap-1.5 rounded-xl border border-white/25 bg-[#131B26]/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:border-[#FB923C]/60 hover:bg-[#182230] group-hover:translate-y-0"
                       >
                         <Github className="h-3.5 w-3.5" />
                         GitHub
@@ -110,7 +110,7 @@ export default function BentoHighlights() {
                     <button
                       type="button"
                       onClick={() => setActiveProject(featuredProject)}
-                      className="inline-flex items-center gap-1 font-semibold text-slate-900 transition-colors hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
+                      className="inline-flex items-center gap-1 font-semibold text-slate-900 transition-colors hover:text-[#FB923C] dark:text-[#F1F5F9] dark:hover:text-[#FB923C]"
                     >
                       Read Case Study
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -150,7 +150,7 @@ export default function BentoHighlights() {
           <Reveal delay={0.05} className="lg:col-span-4">
             <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-subtle dark:border-[#293444] dark:bg-[#131B26]">
               <div className="mb-4 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8B5CF6]">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#EA580C]">
                   <Cpu className="h-3.5 w-3.5" />
                   Engineering &amp; AI
                 </span>
@@ -166,7 +166,7 @@ export default function BentoHighlights() {
                 {engineeringProjects.map((proj) => (
                   <article
                     key={proj.id}
-                    className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/70 transition-colors hover:border-slate-300 dark:border-[#293444] dark:bg-[#182230]/80 dark:hover:border-[#6366F1]/50"
+                    className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/70 transition-colors hover:border-slate-300 dark:border-[#293444] dark:bg-[#182230]/80 dark:hover:border-[#F97316]/50"
                   >
                     <button
                       type="button"
@@ -180,7 +180,7 @@ export default function BentoHighlights() {
                         <h3 className="font-display text-sm font-bold text-slate-900 dark:text-[#F1F5F9]">
                           {proj.title}
                         </h3>
-                        <span className="font-mono text-[10px] text-[#2DD4BF]">
+                        <span className="font-mono text-[10px] text-[#FB923C]">
                           {proj.category}
                         </span>
                       </div>
@@ -216,7 +216,7 @@ export default function BentoHighlights() {
           >
             {/* Card 3A: Core Capabilities */}
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-subtle dark:border-[#293444] dark:bg-[#131B26]">
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DD4BF]">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#FB923C]">
                 Core Capabilities
               </h3>
               <div className="mt-4 space-y-3.5">
@@ -242,13 +242,13 @@ export default function BentoHighlights() {
 
             {/* Card 3B: Experience & Education Snapshot */}
             <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-5 shadow-subtle dark:border-[#293444] dark:bg-[#131B26]">
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8B5CF6]">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#EA580C]">
                 Experience Snapshot
               </h3>
               <ul className="mt-4 space-y-3.5 text-xs">
                 {experience.map((exp) => (
                   <li key={`${exp.company}-${exp.role}`} className="flex items-start gap-2.5">
-                    <Briefcase className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2DD4BF]" />
+                    <Briefcase className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FB923C]" />
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-[#F1F5F9]">
                         {exp.role}
@@ -262,7 +262,7 @@ export default function BentoHighlights() {
 
                 {education[0] && (
                   <li className="flex items-start gap-2.5 border-t border-slate-100 pt-3 dark:border-[#293444]">
-                    <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6366F1]" />
+                    <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F97316]" />
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-[#F1F5F9]">
                         B.Tech CSE (AIML)
@@ -276,7 +276,7 @@ export default function BentoHighlights() {
 
                 {achievements[0] && (
                   <li className="flex items-start gap-2.5 border-t border-slate-100 pt-3 dark:border-[#293444]">
-                    <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B5CF6]" />
+                    <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EA580C]" />
                     <div>
                       <p className="font-semibold text-slate-900 dark:text-[#F1F5F9]">
                         {achievements[0].title}

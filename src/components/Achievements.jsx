@@ -33,9 +33,9 @@ export default function Achievements() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {portfolioData.achievements.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 0.04}>
-              <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#8B5CF6]/50">
+              <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#EA580C]/50">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-900 dark:bg-[#182230] dark:text-[#2DD4BF]">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-900 dark:bg-[#182230] dark:text-[#FB923C]">
                     <Award className="h-3 w-3" />
                     {item.category}
                   </span>
@@ -59,7 +59,7 @@ export default function Achievements() {
                   <button
                     type="button"
                     onClick={() => setPreviewItem(item)}
-                    className="inline-flex items-center gap-1.5 font-semibold text-slate-900 transition-colors hover:text-[#2DD4BF] dark:text-[#F1F5F9] dark:hover:text-[#2DD4BF]"
+                    className="inline-flex items-center gap-1.5 font-semibold text-slate-900 transition-colors hover:text-[#FB923C] dark:text-[#F1F5F9] dark:hover:text-[#FB923C]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Preview
@@ -101,7 +101,7 @@ export default function Achievements() {
               className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-elevated dark:border-[#293444] dark:bg-[#131B26] sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#2DD4BF]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#FB923C]">
                   <ShieldCheck className="h-4 w-4" />
                   Credential Summary
                 </span>
@@ -129,7 +129,7 @@ export default function Achievements() {
                   {previewItem.issuer} · {previewItem.date}
                 </p>
                 {previewItem.certificateId && (
-                  <p className="mt-4 inline-block rounded-lg bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-slate-200 dark:bg-[#131B26] dark:text-[#2DD4BF] dark:ring-[#293444]">
+                  <p className="mt-4 inline-block rounded-lg bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-slate-200 dark:bg-[#131B26] dark:text-[#FB923C] dark:ring-[#293444]">
                     ID: {previewItem.certificateId}
                   </p>
                 )}
@@ -152,7 +152,7 @@ export default function Achievements() {
                     href={previewItem.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FB923C] to-[#F97316] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
                   >
                     Open Verification Link
                     <ExternalLink className="h-3.5 w-3.5" />

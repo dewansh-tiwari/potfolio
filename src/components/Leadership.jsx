@@ -21,7 +21,7 @@ export default function Leadership() {
           {portfolioData.leadership.map((item, idx) => (
             <Reveal key={item.role} delay={idx * 0.04}>
               <div className="flex h-full gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-[#293444] dark:bg-[#131B26]">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-900 ring-1 ring-slate-200 dark:bg-[#182230] dark:text-[#8B5CF6] dark:ring-[#293444]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-900 ring-1 ring-slate-200 dark:bg-[#182230] dark:text-[#EA580C] dark:ring-[#293444]">
                   <Users className="h-4 w-4" />
                 </div>
                 <div className="flex-1">
@@ -33,7 +33,7 @@ export default function Leadership() {
                       {item.duration}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#2DD4BF]">
+                  <p className="mt-0.5 text-xs font-medium text-[#FB923C]">
                     {item.organization}
                   </p>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">

@@ -56,9 +56,9 @@ export default function Navbar({ theme, toggleTheme }) {
         {/* Left: Gradient square DT logo + Full name */}
         <a
           href="#home"
-          className="group flex items-center gap-2.5 rounded-xl pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]"
+          className="group flex items-center gap-2.5 rounded-xl pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] font-display text-xs font-bold tracking-tight text-white shadow-sm">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#FB923C] via-[#F97316] to-[#EA580C] font-display text-xs font-bold tracking-tight text-white shadow-sm">
             {personal.initials}
           </span>
           <span className="hidden font-display text-sm font-semibold tracking-tight text-slate-900 dark:text-[#F1F5F9] sm:inline">
@@ -98,9 +98,9 @@ export default function Navbar({ theme, toggleTheme }) {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href="#resume"
-            className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-slate-800 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/50 sm:inline-flex"
           >
-            <Download className="h-3.5 w-3.5 text-[#2DD4BF]" />
+            <Download className="h-3.5 w-3.5 text-[#FB923C]" />
             Resume
           </a>
 
@@ -110,7 +110,7 @@ export default function Navbar({ theme, toggleTheme }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="hidden h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-[#F1F5F9] sm:inline-flex"
+              className="hidden h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9] sm:inline-flex"
             >
               <Github className="h-3.5 w-3.5" />
             </a>
@@ -122,7 +122,7 @@ export default function Navbar({ theme, toggleTheme }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="hidden h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-[#F1F5F9] sm:inline-flex"
+              className="hidden h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9] sm:inline-flex"
             >
               <Linkedin className="h-3.5 w-3.5" />
             </a>
@@ -132,7 +132,7 @@ export default function Navbar({ theme, toggleTheme }) {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-[#F1F5F9]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-[#293444] dark:bg-[#182230]/60 dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9]"
           >
             {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
@@ -167,7 +167,7 @@ export default function Navbar({ theme, toggleTheme }) {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     activeId === link.id
-                      ? 'bg-slate-900 text-white dark:bg-[#182230] dark:text-[#2DD4BF]'
+                      ? 'bg-slate-900 text-white dark:bg-[#182230] dark:text-[#FB923C]'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:bg-[#182230] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
@@ -178,7 +178,7 @@ export default function Navbar({ theme, toggleTheme }) {
             <a
               href="#resume"
               onClick={() => setMobileOpen(false)}
-              className="mt-2.5 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-3 py-2.5 text-sm font-semibold text-white"
+              className="mt-2.5 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-3 py-2.5 text-sm font-semibold text-white"
             >
               <Download className="h-4 w-4" />
               Download Resume

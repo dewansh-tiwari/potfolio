@@ -35,11 +35,11 @@ export default function ProjectThumbnail({ project }) {
           {project.thumbnailType === 'ecommerce' && (
             <div className="flex h-full flex-col gap-2">
               <div className="flex items-center justify-between rounded-md bg-slate-100 px-2 py-1 dark:bg-[#182230]">
-                <span className="h-2 w-12 rounded-full bg-gradient-to-r from-[#2DD4BF] to-[#6366F1]" />
+                <span className="h-2 w-12 rounded-full bg-gradient-to-r from-[#FB923C] to-[#F97316]" />
                 <div className="flex items-center gap-1.5">
                   <span className="h-1.5 w-6 rounded-full bg-slate-300 dark:bg-slate-600" />
                   <span className="h-1.5 w-6 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <span className="h-3 w-3 rounded-full bg-[#2DD4BF]/25 ring-1 ring-[#2DD4BF]/60" />
+                  <span className="h-3 w-3 rounded-full bg-[#FB923C]/25 ring-1 ring-[#FB923C]/60" />
                 </div>
               </div>
               <div className="grid flex-1 grid-cols-3 gap-2">
@@ -60,10 +60,10 @@ export default function ProjectThumbnail({ project }) {
                     <div className="mt-1.5 space-y-1">
                       <div className="h-1.5 w-4/5 rounded bg-slate-300 dark:bg-slate-600" />
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[8px] font-bold text-slate-900 dark:text-[#2DD4BF]">
+                        <span className="font-mono text-[8px] font-bold text-slate-900 dark:text-[#FB923C]">
                           {price}
                         </span>
-                        <span className="h-2.5 w-4 rounded bg-slate-900 dark:bg-[#2DD4BF]" />
+                        <span className="h-2.5 w-4 rounded bg-slate-900 dark:bg-[#FB923C]" />
                       </div>
                     </div>
                   </div>

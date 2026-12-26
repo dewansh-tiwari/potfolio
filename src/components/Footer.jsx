@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] font-display text-sm font-bold text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FB923C] via-[#F97316] to-[#EA580C] font-display text-sm font-bold text-white">
               {personal.initials}
             </span>
             <div>
@@ -47,7 +47,7 @@ export default function Footer() {
 
           <a
             href="#home"
-            className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#9CA3AF] dark:hover:border-[#2DD4BF]/50 dark:hover:text-[#F1F5F9]"
+            className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-[#293444] dark:bg-[#131B26] dark:text-[#9CA3AF] dark:hover:border-[#FB923C]/50 dark:hover:text-[#F1F5F9]"
           >
             Top
             <ArrowUp className="h-3.5 w-3.5" />
@@ -66,7 +66,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="transition-colors hover:text-slate-900 dark:hover:text-[#2DD4BF]"
+                className="transition-colors hover:text-slate-900 dark:hover:text-[#FB923C]"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -77,7 +77,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="transition-colors hover:text-slate-900 dark:hover:text-[#2DD4BF]"
+                className="transition-colors hover:text-slate-900 dark:hover:text-[#FB923C]"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -88,7 +88,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode"
-                className="transition-colors hover:text-slate-900 dark:hover:text-[#2DD4BF]"
+                className="transition-colors hover:text-slate-900 dark:hover:text-[#FB923C]"
               >
                 <Code2 className="h-4 w-4" />
               </a>
@@ -97,7 +97,7 @@ export default function Footer() {
               <a
                 href={`mailto:${personal.email}`}
                 aria-label="Email"
-                className="transition-colors hover:text-slate-900 dark:hover:text-[#2DD4BF]"
+                className="transition-colors hover:text-slate-900 dark:hover:text-[#FB923C]"
               >
                 <Mail className="h-4 w-4" />
               </a>

@@ -50,7 +50,7 @@ export default function ProjectModal({ project, onClose }) {
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur-sm dark:border-[#293444] dark:bg-[#131B26]/95">
               <div className="flex items-center gap-2.5">
-                <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-900 dark:bg-[#182230] dark:text-[#2DD4BF]">
+                <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-900 dark:bg-[#182230] dark:text-[#FB923C]">
                   {project.category}
                 </span>
                 <span className="font-mono text-xs text-slate-400 dark:text-[#9CA3AF]">
@@ -96,7 +96,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-[#293444] dark:bg-[#182230]">
                   <div className="mb-2 flex items-center gap-2 text-slate-900 dark:text-[#F1F5F9]">
-                    <Target className="h-4 w-4 text-[#2DD4BF]" />
+                    <Target className="h-4 w-4 text-[#FB923C]" />
                     <h4 className="font-display text-sm font-semibold">Problem Statement</h4>
                   </div>
                   <p className="text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
@@ -106,7 +106,7 @@ export default function ProjectModal({ project, onClose }) {
 
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-[#293444] dark:bg-[#182230]">
                   <div className="mb-2 flex items-center gap-2 text-slate-900 dark:text-[#F1F5F9]">
-                    <Lightbulb className="h-4 w-4 text-[#8B5CF6]" />
+                    <Lightbulb className="h-4 w-4 text-[#EA580C]" />
                     <h4 className="font-display text-sm font-semibold">Proposed Solution</h4>
                   </div>
                   <p className="text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]">
@@ -125,7 +125,7 @@ export default function ProjectModal({ project, onClose }) {
                       key={i}
                       className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-[#9CA3AF]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2DD4BF]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FB923C]" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -135,7 +135,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="grid gap-6 border-t border-slate-200 pt-6 dark:border-[#293444] sm:grid-cols-2">
                 <div>
                   <div className="mb-2 flex items-center gap-2">
-                    <UserCheck className="h-4 w-4 text-[#6366F1]" />
+                    <UserCheck className="h-4 w-4 text-[#F97316]" />
                     <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-[#F1F5F9]">
                       Individual Contribution
                     </h4>
@@ -176,7 +176,7 @@ export default function ProjectModal({ project, onClose }) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2DD4BF] via-[#6366F1] to-[#8B5CF6] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
                   >
                     <Github className="h-4 w-4" />
                     View Source Code
@@ -187,7 +187,7 @@ export default function ProjectModal({ project, onClose }) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9] dark:hover:border-[#2DD4BF]/50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9] dark:hover:border-[#FB923C]/50"
                   >
                     <ExternalLink className="h-4 w-4" />
                     Live Demo

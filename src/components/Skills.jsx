@@ -153,7 +153,7 @@ export default function Skills() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     selected
-                      ? 'bg-gradient-to-r from-[#2DD4BF] to-[#6366F1] text-white shadow-sm'
+                      ? 'bg-gradient-to-r from-[#FB923C] to-[#F97316] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 dark:text-[#9CA3AF] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
@@ -180,8 +180,8 @@ export default function Skills() {
                 <div
                   className={`flex h-full flex-col rounded-2xl border p-5 transition-all hover:-translate-y-0.5 ${
                     isHighlight
-                      ? 'border-[#2DD4BF]/40 bg-white dark:border-[#2DD4BF]/35 dark:bg-[#131B26]'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#6366F1]/50'
+                      ? 'border-[#FB923C]/40 bg-white dark:border-[#FB923C]/35 dark:bg-[#131B26]'
+                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-[#293444] dark:bg-[#131B26] dark:hover:border-[#F97316]/50'
                   }`}
                 >
                   <div className="mb-4 flex items-center justify-between gap-3">
@@ -189,8 +189,8 @@ export default function Skills() {
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                           isHighlight
-                            ? 'bg-gradient-to-br from-[#2DD4BF] to-[#8B5CF6] text-white'
-                            : 'bg-slate-100 text-slate-900 dark:bg-[#182230] dark:text-[#2DD4BF]'
+                            ? 'bg-gradient-to-br from-[#FB923C] to-[#EA580C] text-white'
+                            : 'bg-slate-100 text-slate-900 dark:bg-[#182230] dark:text-[#FB923C]'
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -210,9 +210,9 @@ export default function Skills() {
                       return (
                         <li
                           key={skill}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#2DD4BF]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#FB923C]/50 dark:border-[#293444] dark:bg-[#182230] dark:text-[#F1F5F9]"
                         >
-                          <SkillIcon className="h-3.5 w-3.5 shrink-0 text-[#2DD4BF]" />
+                          <SkillIcon className="h-3.5 w-3.5 shrink-0 text-[#FB923C]" />
                           <span>{skill}</span>
                         </li>
                       );

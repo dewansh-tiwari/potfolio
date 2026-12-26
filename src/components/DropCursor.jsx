@@ -105,13 +105,13 @@ export default function DropCursor() {
       {/* Subtle outer trailing ring */}
       <div
         ref={ringRef}
-        className="fixed left-0 top-0 h-7 w-7 rounded-full border border-[#2DD4BF]/70 opacity-0 transition-opacity duration-200 will-change-transform"
+        className="fixed left-0 top-0 h-7 w-7 rounded-full border border-[#FB923C]/70 opacity-0 transition-opacity duration-200 will-change-transform"
       />
 
       {/* Crisp small dot cursor */}
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-2.5 w-2.5 rounded-full bg-[#2DD4BF] opacity-0 shadow-[0_0_10px_rgba(45,212,191,0.9)] transition-opacity duration-150 will-change-transform"
+        className="fixed left-0 top-0 h-2.5 w-2.5 rounded-full bg-[#FB923C] opacity-0 shadow-[0_0_10px_rgba(251,146,60,0.9)] transition-opacity duration-150 will-change-transform"
       />
     </div>
   );
