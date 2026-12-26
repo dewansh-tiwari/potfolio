@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
@@ -9,9 +10,35 @@ import {
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
+const TYPE_SPEED_MS = 85;
+
 export default function Hero() {
   const { personal } = portfolioData;
   const prefersReduced = useReducedMotion();
+  const fullName = personal.fullName;
+
+  const [typedLength, setTypedLength] = useState(prefersReduced ? fullName.length : 0);
+  const [nameDone, setNameDone] = useState(Boolean(prefersReduced));
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setTypedLength(fullName.length);
+      setNameDone(true);
+      return;
+    }
+
+    if (typedLength < fullName.length) {
+      const timer = window.setTimeout(() => {
+        setTypedLength((prev) => prev + 1);
+      }, TYPE_SPEED_MS);
+      return () => window.clearTimeout(timer);
+    }
+
+    const revealTimer = window.setTimeout(() => {
+      setNameDone(true);
+    }, 180);
+    return () => window.clearTimeout(revealTimer);
+  }, [typedLength, fullName.length, prefersReduced]);
 
   const hasRealEmail =
     Boolean(personal.email) && !personal.email.includes('example.com');
@@ -64,12 +91,18 @@ export default function Hero() {
               {personal.availability}
             </div>
 
-            {/* Main heading with teal-to-purple gradient only on name */}
+            {/* Main heading with orange gradient typed name */}
             <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 dark:text-[#F1F5F9] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
               Hi, I&apos;m{' '}
               <span className="bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] bg-clip-text text-transparent">
-                {personal.fullName}
+                {fullName.slice(0, typedLength)}
               </span>
+              {!nameDone && (
+                <span
+                  aria-hidden="true"
+                  className="ml-1 inline-block h-[0.88em] w-[3px] translate-y-[0.08em] animate-pulse rounded-full bg-[#FB923C]"
+                />
+              )}
             </h1>
 
             {/* Subtitle */}
@@ -129,11 +162,15 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Right Column (~40%): Profile Frame + Floating Micro-Cards */}
+          {/* Right Column (~40%): Profile Frame reveals right after name finishes typing */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReduced ? false : { opacity: 0, y: 24, scale: 0.94 }}
+            animate={
+              nameDone
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { opacity: 0, y: 24, scale: 0.94 }
+            }
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
           >
             <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[390px]">
