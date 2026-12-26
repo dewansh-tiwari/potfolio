@@ -12,6 +12,7 @@ import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import DropCursor from './components/DropCursor';
+import IntroSplash from './components/IntroSplash';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -39,6 +40,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#0B0E17] dark:text-[#F1F5F9]">
+      <IntroSplash />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Hero />

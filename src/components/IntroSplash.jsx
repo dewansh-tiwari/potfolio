@@ -2,160 +2,208 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
 
-const TYPE_SPEED_MS = 95;
-const PHOTO_HOLD_MS = 1350;
+const TOTAL_DURATION_MS = 2100;
+const STATUS_STEPS = [
+  { at: 0, text: 'Preparing portfolio' },
+  { at: 40, text: 'Loading skills & projects' },
+  { at: 80, text: 'Almost ready' },
+];
 
 export default function IntroSplash({ onComplete }) {
   const { personal } = portfolioData;
-  const fullName = personal.fullName;
   const prefersReduced = useReducedMotion();
 
-  const [typedLength, setTypedLength] = useState(0);
-  const [phase, setPhase] = useState('typing'); // 'typing' | 'photo' | 'done'
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(!prefersReduced);
 
   useEffect(() => {
     if (prefersReduced) {
-      setPhase('done');
       onComplete?.();
       return;
     }
 
-    // Lock page scroll while intro is active
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const start = performance.now();
+    let rafId = null;
+    let exitTimer = null;
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      const ratio = Math.min(elapsed / TOTAL_DURATION_MS, 1);
+      // Smooth easeOutCubic curve for a natural loading feel
+      const eased = 1 - Math.pow(1 - ratio, 3);
+      const nextValue = Math.round(eased * 100);
+      setProgress(nextValue);
+
+      if (ratio < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        exitTimer = window.setTimeout(() => {
+          setVisible(false);
+          document.body.style.overflow = prevOverflow;
+          onComplete?.();
+        }, 280);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (exitTimer) window.clearTimeout(exitTimer);
       document.body.style.overflow = prevOverflow;
     };
   }, [prefersReduced, onComplete]);
 
-  // Step 1: Type out full name letter by letter
-  useEffect(() => {
-    if (prefersReduced || phase !== 'typing') return;
-
-    if (typedLength < fullName.length) {
-      const timer = window.setTimeout(() => {
-        setTypedLength((prev) => prev + 1);
-      }, TYPE_SPEED_MS);
-      return () => window.clearTimeout(timer);
-    }
-
-    // Pause briefly once name is finished, then reveal profile photo
-    const nextTimer = window.setTimeout(() => {
-      setPhase('photo');
-    }, 320);
-    return () => window.clearTimeout(nextTimer);
-  }, [typedLength, fullName.length, phase, prefersReduced]);
-
-  // Step 2: Show profile photo, then dismiss intro cleanly
-  useEffect(() => {
-    if (prefersReduced || phase !== 'photo') return;
-
-    const exitTimer = window.setTimeout(() => {
-      setPhase('done');
-      document.body.style.overflow = '';
-      onComplete?.();
-    }, PHOTO_HOLD_MS);
-
-    return () => window.clearTimeout(exitTimer);
-  }, [phase, prefersReduced, onComplete]);
-
   const handleSkip = () => {
-    setPhase('done');
+    setVisible(false);
     document.body.style.overflow = '';
     onComplete?.();
   };
 
   if (prefersReduced) return null;
 
+  const statusText =
+    [...STATUS_STEPS].reverse().find((s) => progress >= s.at)?.text ||
+    STATUS_STEPS[0].text;
+
+  // SVG circular progress ring geometry
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - progress / 100);
+
   return (
     <AnimatePresence>
-      {phase !== 'done' && (
+      {visible && (
         <motion.div
           role="dialog"
-          aria-label={`Welcome to ${fullName}'s portfolio`}
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#0E0C0B] px-6 text-[#FAF4EE]"
+          aria-label={`Loading ${personal.fullName}'s portfolio`}
+          initial={{ opacity: 1, y: 0 }}
+          exit={{ y: '-100%', opacity: 0.98 }}
+          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-[#0E0C0B] px-6 py-7 text-[#FAF4EE] sm:px-10 sm:py-9"
         >
-          {/* Subtle warm ambient glows */}
+          {/* Subtle architectural dot grid */}
           <div
-            className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-[#EA580C]/15 blur-[110px]"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -right-24 bottom-1/4 h-72 w-72 rounded-full bg-[#FB923C]/12 blur-[110px]"
+            className="pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(251, 146, 60, 0.22) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+            }}
             aria-hidden="true"
           />
 
-          {/* Skip button */}
-          <button
-            type="button"
-            onClick={handleSkip}
-            className="absolute right-6 top-6 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#D1C3B6] transition-colors hover:border-[#FB923C]/60 hover:text-white"
-          >
-            Skip
-          </button>
+          {/* Soft warm ambient glow */}
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EA580C]/12 blur-[120px]"
+            aria-hidden="true"
+          />
 
-          <div className="relative flex flex-col items-center text-center">
-            {/* Step 1: Written Name */}
-            <motion.h1
-              layout
-              className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl"
+          {/* Top bar */}
+          <div className="relative flex items-center justify-between">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8A99A]">
+              Portfolio · {personal.graduationYear}
+            </span>
+            <button
+              type="button"
+              onClick={handleSkip}
+              className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-[#D1C3B6] transition-colors hover:border-[#FB923C]/60 hover:text-white"
             >
-              <span className="bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] bg-clip-text text-transparent">
-                {fullName.slice(0, typedLength)}
-              </span>
-              {phase === 'typing' && (
-                <span
-                  aria-hidden="true"
-                  className="ml-1 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] animate-pulse rounded-full bg-[#FB923C]"
+              Skip
+            </button>
+          </div>
+
+          {/* Centerpiece: Monogram Progress Ring + Editorial Name */}
+          <div className="relative flex flex-col items-center text-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32"
+            >
+              <svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 h-full w-full -rotate-90"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="loaderArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FB923C" />
+                    <stop offset="100%" stopColor="#EA580C" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={radius}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="2.5"
                 />
-              )}
+                <circle
+                  cx="50"
+                  cy="50"
+                  r={radius}
+                  fill="none"
+                  stroke="url(#loaderArc)"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={dashOffset}
+                />
+              </svg>
+
+              <span className="font-display text-2xl font-extrabold tracking-tight text-[#FAF4EE] sm:text-3xl">
+                {personal.initials}
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 font-display text-3xl font-extrabold tracking-tight text-[#FAF4EE] sm:text-5xl"
+            >
+              {personal.firstName}{' '}
+              <span className="font-serif font-medium italic text-[#FB923C]">
+                {personal.lastName}
+              </span>
             </motion.h1>
 
-            {/* Step 2: Reveal Profile Photo right after name finishes */}
-            <AnimatePresence>
-              {phase === 'photo' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 24, scale: 0.88 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-8 flex flex-col items-center"
-                >
-                  <div className="relative">
-                    <div
-                      className="pointer-events-none absolute -inset-2 rounded-3xl bg-gradient-to-tr from-[#FB923C]/35 via-[#F97316]/25 to-[#EA580C]/35 blur-lg"
-                      aria-hidden="true"
-                    />
-                    <div className="relative h-44 w-44 overflow-hidden rounded-2xl border border-[#FB923C]/40 bg-[#181310] p-1.5 shadow-2xl sm:h-52 sm:w-52">
-                      {personal.avatarUrl ? (
-                        <img
-                          src={personal.avatarUrl}
-                          alt={`Portrait of ${fullName}`}
-                          className="h-full w-full rounded-xl object-cover object-top"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center rounded-xl font-display text-4xl font-bold text-[#FAF4EE]">
-                          {personal.initials}
-                        </div>
-                      )}
-                    </div>
-                  </div>
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.25 }}
+              className="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8A99A] sm:text-xs"
+            >
+              B.Tech {personal.shortBranch} · Software Developer
+            </motion.p>
+          </div>
 
-                  <motion.p
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25, duration: 0.4 }}
-                    className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-[#FB923C]"
-                  >
-                    B.Tech {personal.shortBranch} · {personal.graduationYear}
-                  </motion.p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          {/* Bottom bar: Hairline Progress + Live Counter */}
+          <div className="relative mx-auto w-full max-w-5xl">
+            <div className="mb-3 flex items-end justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FB923C]" />
+                <span className="font-mono text-xs text-[#B8A99A]">
+                  {statusText}
+                </span>
+              </div>
+              <span className="font-mono text-2xl font-medium tabular-nums text-[#FAF4EE] sm:text-3xl">
+                {String(progress).padStart(2, '0')}
+                <span className="text-sm text-[#FB923C]">%</span>
+              </span>
+            </div>
+
+            <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                style={{ width: `${progress}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] transition-[width] duration-75"
+              />
+            </div>
           </div>
         </motion.div>
       )}
