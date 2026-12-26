@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
 export default function About() {
-  const { about } = portfolioData;
+  const { about, personal } = portfolioData;
 
   return (
     <section
@@ -49,27 +49,29 @@ export default function About() {
             </div>
           </Reveal>
 
-          {/* Key facts card */}
+          {/* Profile Photo (replaces Snapshot card) */}
           <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-subtle dark:border-[#293444] dark:bg-[#131B26] sm:p-7">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-[#FB923C]">
-                Snapshot
-              </h3>
-              <dl className="mt-5 divide-y divide-slate-200/80 dark:divide-[#293444]">
-                {about.quickFacts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
-                  >
-                    <dt className="text-sm text-slate-500 dark:text-[#9CA3AF]">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-right text-sm font-medium text-slate-900 dark:text-[#F1F5F9]">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="relative mx-auto w-full max-w-[380px]">
+              <div
+                className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#FB923C]/20 via-[#F97316]/15 to-[#EA580C]/20 blur-xl"
+                aria-hidden="true"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-elevated dark:border-[#293444] dark:bg-[#131B26]">
+                <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-[#182230]">
+                  {personal.avatarUrl ? (
+                    <img
+                      src={personal.avatarUrl}
+                      alt={`Portrait of ${personal.fullName}`}
+                      className="h-full w-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-display text-4xl font-bold text-slate-700 dark:text-[#F1F5F9]">
+                      {personal.initials}
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
