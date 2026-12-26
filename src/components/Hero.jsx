@@ -1,20 +1,17 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
-  Briefcase,
   Code2,
   Download,
   Github,
   Linkedin,
   Mail,
-  Terminal,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
 export default function Hero() {
-  const { personal, experience } = portfolioData;
+  const { personal } = portfolioData;
   const prefersReduced = useReducedMotion();
-  const primaryExperience = experience?.[0];
 
   const hasRealEmail =
     Boolean(personal.email) && !personal.email.includes('example.com');
@@ -29,17 +26,6 @@ export default function Hero() {
       icon: Mail,
     },
   ].filter((item) => Boolean(item.href));
-
-  const floatTransition = (delay = 0) =>
-    prefersReduced
-      ? undefined
-      : {
-          duration: 5,
-          repeat: Infinity,
-          repeatType: 'reverse',
-          ease: 'easeInOut',
-          delay,
-        };
 
   return (
     <section
@@ -171,101 +157,8 @@ export default function Hero() {
                       {personal.initials}
                     </div>
                   )}
-
-                  {/* Bottom subtle gradient scrim + identity badge */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0E17]/80 via-[#0B0E17]/30 to-transparent" />
-                  <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-slate-950/75 px-3.5 py-2 backdrop-blur-md dark:border-[#293444] dark:bg-[#0B0E17]/85">
-                    <p className="font-display text-xs font-semibold text-white">
-                      {personal.fullName}
-                    </p>
-                    <p className="font-mono text-[11px] text-[#FB923C]">
-                      B.Tech {personal.shortBranch} · Class of {personal.graduationYear}
-                    </p>
-                  </div>
                 </div>
               </div>
-
-              {/* Floating Card 1: LeetCode (top-right, outside face area) */}
-              {personal.social.leetcode && (
-                <motion.a
-                  href={personal.social.leetcode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
-                  transition={floatTransition(0)}
-                  className="mt-3 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-glass backdrop-blur-md transition-colors hover:border-[#FB923C]/60 dark:border-[#293444] dark:bg-[#131B26]/95 sm:absolute sm:-right-6 sm:top-6 sm:mt-0 sm:max-w-[210px]"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FB923C]/15 text-[#FB923C]">
-                    <Code2 className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-semibold text-slate-900 dark:text-[#F1F5F9]">
-                      LeetCode
-                    </p>
-                    <p className="truncate text-[11px] text-slate-500 dark:text-[#9CA3AF]">
-                      DSA &amp; Problem Solving
-                    </p>
-                  </div>
-                </motion.a>
-              )}
-
-              {/* Floating Card 2: Experience / Achievement pill (mid-right) */}
-              {primaryExperience && (
-                <motion.a
-                  href="#experience"
-                  animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
-                  transition={floatTransition(0.8)}
-                  className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-glass backdrop-blur-md transition-colors hover:border-[#EA580C]/60 dark:border-[#293444] dark:bg-[#131B26]/95 sm:absolute sm:-right-6 sm:bottom-20 sm:mt-0 sm:max-w-[225px]"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EA580C]/15 text-[#EA580C]">
-                    <Briefcase className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-xs font-semibold text-slate-900 dark:text-[#F1F5F9]">
-                      {primaryExperience.company}
-                    </p>
-                    <p className="truncate text-[11px] text-slate-500 dark:text-[#9CA3AF]">
-                      {primaryExperience.role}
-                    </p>
-                  </div>
-                </motion.a>
-              )}
-
-              {/* Floating Card 3: Mini Code Editor (bottom-left, outside face area) */}
-              <motion.div
-                animate={prefersReduced ? undefined : { y: [0, -4, 0] }}
-                transition={floatTransition(0.4)}
-                className="mt-2.5 overflow-hidden rounded-xl border border-slate-200 bg-slate-950 p-3 text-[11px] shadow-glass dark:border-[#293444] dark:bg-[#0B0E17]/95 sm:absolute sm:-bottom-6 sm:-left-10 sm:mt-0 sm:w-[255px]"
-              >
-                <div className="mb-1.5 flex items-center justify-between border-b border-slate-800 pb-1.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-                    <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-                    <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-                  </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                    <Terminal className="h-3 w-3 text-[#FB923C]" />
-                    dev.ts
-                  </span>
-                </div>
-                <pre className="overflow-x-auto font-mono text-[10.5px] leading-relaxed text-slate-300">
-                  <code>
-                    <span className="text-[#EA580C]">const</span>{' '}
-                    <span className="text-[#FB923C]">developer</span> = {'{\n'}
-                    {'  '}name:{' '}
-                    <span className="text-emerald-300">&quot;{personal.firstName}&quot;</span>,
-                    {'\n'}
-                    {'  '}core: [
-                    <span className="text-emerald-300">&quot;C++&quot;</span>,{' '}
-                    <span className="text-emerald-300">&quot;DSA&quot;</span>,{' '}
-                    <span className="text-emerald-300">&quot;React&quot;</span>],
-                    {'\n'}
-                    {'  '}focus:{' '}
-                    <span className="text-emerald-300">&quot;AIML &amp; Web&quot;</span>
-                    {'\n}'};
-                  </code>
-                </pre>
-              </motion.div>
             </div>
           </motion.div>
         </div>
